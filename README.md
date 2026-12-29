@@ -8,21 +8,56 @@
   <strong>Modern, safe, open-source Android bloatware analyzer &amp; performance optimizer — built with Rust &amp; Rune.</strong>
 </p>
 
+<p align="center">
+  <a href="https://github.com/patriotkusuma/cleandro/actions/workflows/ci.yml"><img src="https://github.com/patriotkusuma/cleandro/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0D9488.svg" alt="License" /></a>
+</p>
+
 ---
 
 ## Tentang Cleandro (ID)
 
-**Cleandro** adalah aplikasi desktop open-source berbasis **Rust** dan **Rune** (`wgpu`, native GPU UI tanpa WebView) untuk menganalisa performa, mendeteksi potensi bloatware dari merek HP populer di Indonesia (**Samsung, Xiaomi/Redmi/POCO, OPPO, Realme, Vivo/iQOO, Infinix/Tecno/Itel**), menilai tingkat keamanan setiap paket, serta menonaktifkan (`disable-user`) dan memulihkan (*restore*) aplikasi dengan aman via ADB.
+**Cleandro** adalah aplikasi open-source berbasis **Rust** dan **Rune** (`wgpu`, native GPU UI tanpa WebView) untuk menganalisa performa, mendeteksi potensi bloatware dari merek HP populer di Indonesia (**Samsung, Xiaomi/Redmi/POCO, OPPO, Realme, Vivo/iQOO, Infinix/Tecno/Itel**), menilai tingkat keamanan setiap paket, serta menonaktifkan (`disable-user`) dan memulihkan (*restore*) aplikasi dengan aman via ADB.
 
-- **Aman & Reversible by Default** — menggunakan `pm disable-user --user 0`, bukan hapus permanen, dengan backup otomatis sebelum perubahan.
-- **Profil Aman Lansia & Perbankan** — mengunci SMS/OTP, Knox, Play Services, kamera/biometrik, dan aplikasi perbankan/pensiun.
+- **Aman & Reversible by Default** — menggunakan `pm disable-user --user 0`, bukan hapus permanen, dengan backup JSON otomatis sebelum perubahan.
+- **Profil Aman Lansia & Perbankan** — mengunci SMS/OTP, Knox, Play Services, kamera/biometrik, anti-spam telepon (`com.hiya.star`), pelacak HP (`samsung.android.app.find`), dan aplikasi perbankan/pensiun (`Taspen`, `Mandiri Taspen`, `BRImo`, `BPJS`).
+- **85+ Aturan Database Bloatware** — Samsung (`XID`), Xiaomi/Redmi/POCO, OPPO/Realme, Vivo, Transsion (Infinix/Tecno/Itel), layanan background Meta/Microsoft/Google, serta preload regional Indonesia (`com.srin.*`, `com.aura.oobe.samsung.gl`).
+- **Heuristik Paket Tak Dikenal** — mendeteksi izin overlay (`SYSTEM_ALERT_WINDOW`), *sideload* non-Play Store, dan partisi preload (`/prism/`, `/preload/`, `/cust/`).
 - **5 Bahasa (i18n)** — Indonesia (`id`), English (`en`), Melayu (`ms`), 简体中文 (`zh`), Español (`es`).
 - **ADB Bundler + System Fallback** — mendukung `./platform-tools/` lokal atau `adb` di `PATH` sistem.
 - **Offline-First & Tanpa Telemetri** — semua analisa berjalan lokal di komputer Anda.
 
-## About Cleandro (EN)
+## Quick Start
 
-**Cleandro** is an open-source desktop utility built with **Rust** and **Rune** (native GPU-rendered UI via `wgpu`) to inspect Android device health, detect bloatware across popular OEMs (with curated Indonesian market coverage), classify package removal safety, and safely disable/restore packages over ADB.
+### 1. Siapkan ADB (opsional jika sudah ada di `PATH`)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\bundle-adb.ps1
+```
+
+### 2. Jalankan Cleandro (CLI — berjalan di Rust 1.88+)
+```powershell
+# Cek status perangkat
+cargo run -p cleandro-ui -- status
+
+# Scan performa, bloatware & audit keamanan (bahasa: id|en|ms|zh|es)
+cargo run -p cleandro-ui -- scan --profile elderly_banking --lang id
+
+# Backup daftar paket ke ./backups/
+cargo run -p cleandro-ui -- backup
+
+# Nonaktifkan paket (otomatis backup dulu, menolak paket terkunci)
+cargo run -p cleandro-ui -- disable com.aura.oobe.samsung.gl com.facebook.appmanager
+
+# Aktifkan kembali paket
+cargo run -p cleandro-ui -- enable com.aura.oobe.samsung.gl
+```
+
+### 3. Jalankan GUI Desktop Native GPU (Rune)
+> **Catatan:** Commit `anomalyco/rune` (`c69112b4`) yang digunakan pada feature flag `rune-ui` saat ini membutuhkan **Rust ≥ 1.99**.
+
+```powershell
+cargo run -p cleandro-ui --features rune-ui
+```
 
 ## Workspace Structure
 
@@ -31,36 +66,30 @@ cleandro/
 ├── assets/brand/        # Logo SVG, multi-size PNG icons, Windows .ico
 ├── crates/
 │   ├── core/            # ADB locator/bundler, runner, dumpsys parsers, backup/restore
-│   ├── rules/           # Bloatware database loader, validator, risk classifier
+│   ├── rules/           # Bloatware database loader, validator, heuristics, safety profiles
 │   ├── i18n/            # 5-language localization engine (id, en, ms, zh, es)
-│   └── ui/              # Desktop GUI powered by Rune (wgpu)
-├── data/
-│   ├── bloatware/       # Curated JSON rules per OEM & region
-│   └── profiles/        # Safety presets (Banking/Elderly, Balanced, etc.)
-├── locales/             # Translation JSON files
+│   └── ui/              # Controller, CLI, Design System tokens, and Rune GPU UI shell
+├── data/bloatware/      # 8 curated JSON rule files (85+ rules)
+├── locales/             # Translation JSON files (key-parity tested)
 └── scripts/             # ADB bundler helper scripts
 ```
 
-## Status Proyek
+## Status Proyek (`v0.1.0-mvp`)
 
 - [x] **Batch 1:** Fondasi Cargo workspace, aset brand (logo SVG/PNG/`.ico`), dokumen open-source, CI, & repository publik.
-- [ ] **Batch 2:** `cleandro-core` — ADB locator/bundler, parser performa & `diskstats`, audit keamanan, backup/restore.
-- [ ] **Batch 3:** `cleandro-rules` — Database bloatware lintas merek Indonesia & heuristik 4 tingkat risiko.
-- [ ] **Batch 4:** `cleandro-i18n` (5 bahasa) + Design System **Rune** (Light/Dark, WCAG AA).
-- [ ] **Batch 5:** Integrasi layar MVP lengkap & uji coba ke perangkat nyata.
-- [ ] **Batch 6:** Polish, QA, packaging release Windows, & tag `v0.1.0-mvp`.
+- [x] **Batch 2:** `cleandro-core` — ADB locator/bundler, parser performa & `diskstats`, audit keamanan, backup/restore.
+- [x] **Batch 3:** `cleandro-rules` — Database bloatware lintas merek Indonesia (85+ aturan) & heuristik 4 tingkat risiko.
+- [x] **Batch 4:** `cleandro-i18n` (5 bahasa) + Design System **Rune** (Light/Dark, WCAG AA/AAA).
+- [x] **Batch 5:** Integrasi end-to-end controller, CLI, & uji live pada perangkat nyata (Samsung & Xiaomi).
+- [x] **Batch 6:** Finalisasi dokumentasi, build `--release` Windows, & rilis **`v0.1.0-mvp`**.
 
 ## Development
 
 ```powershell
-# Check workspace
-cargo check --workspace
-
-# Run tests
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-
-# Lint
-cargo clippy --workspace --all-targets
+cargo build --release -p cleandro-ui
 ```
 
 ## License
