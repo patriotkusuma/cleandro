@@ -278,6 +278,32 @@ pub fn parse_component_list(raw: &str) -> Vec<String> {
         .collect()
 }
 
+/// Parses `du -sk` output lines (`<kb>\t<path>`) sorted descending by size.
+pub fn parse_du_sk(raw: &str) -> Vec<crate::models::FolderSize> {
+    let mut items = Vec::new();
+    for line in raw.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let mut parts = trimmed.split_whitespace();
+        let Some(kb_str) = parts.next() else {
+            continue;
+        };
+        let Some(path) = parts.next() else {
+            continue;
+        };
+        if let Ok(kb) = kb_str.parse::<u64>() {
+            items.push(crate::models::FolderSize {
+                path: path.to_string(),
+                size_bytes: kb.saturating_mul(1024),
+            });
+        }
+    }
+    items.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
+    items
+}
+
 /// Parses active Device Admin package/component entries from `dumpsys device_policy`.
 pub fn parse_device_admins(raw: &str) -> Vec<String> {
     let mut admins = Vec::new();

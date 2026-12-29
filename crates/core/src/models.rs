@@ -221,3 +221,10 @@ pub struct SecurityAudit {
     /// Active Device Admin receivers (`dumpsys device_policy`).
     pub device_admins: Vec<String>,
 }
+
+/// Directory size entry returned by scanning `/sdcard/` folders.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FolderSize {
+    pub path: String,
+    pub size_bytes: u64,
+}

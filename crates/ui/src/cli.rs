@@ -78,6 +78,34 @@ pub fn run_cli(args: &[String]) {
         return;
     }
 
+    if cmd == "connect" {
+        let Some(addr) = extra_args.first() else {
+            eprintln!("Usage: cleandro connect <ip:port>");
+            return;
+        };
+        if let Some(adb) = &ctrl.adb {
+            match adb.connect_wireless(addr) {
+                Ok(out) => println!("{}", out.trim()),
+                Err(err) => eprintln!("Connect error: {err}"),
+            }
+        }
+        return;
+    }
+
+    if cmd == "pair" {
+        if extra_args.len() < 2 {
+            eprintln!("Usage: cleandro pair <ip:port> <pairing_code>");
+            return;
+        }
+        if let Some(adb) = &ctrl.adb {
+            match adb.pair_wireless(&extra_args[0], &extra_args[1]) {
+                Ok(out) => println!("{}", out.trim()),
+                Err(err) => eprintln!("Pair error: {err}"),
+            }
+        }
+        return;
+    }
+
     ctrl.refresh_devices();
     if ctrl.state.devices.is_empty() {
         println!("{}", ctrl.state.t("device.none"));
@@ -112,6 +140,19 @@ pub fn run_cli(args: &[String]) {
             Ok(()) => print_security_audit(&ctrl),
             Err(err) => eprintln!("Security audit error: {err}"),
         },
+        "storage" => {
+            if let (Some(adb), Some(serial)) = (&ctrl.adb, &ctrl.state.selected_serial) {
+                println!("\n=== Top /sdcard/ Storage Folders (descending) ===");
+                let folders = adb.scan_storage_folders(serial);
+                if folders.is_empty() {
+                    println!("  (no folders found or permission denied)");
+                } else {
+                    for f in folders {
+                        println!("  {:>10}  {}", format_gb(f.size_bytes), f.path);
+                    }
+                }
+            }
+        }
         "export" => match ctrl
             .scan_selected_device()
             .and_then(|()| save_markdown_report(&ctrl, backup_dir))
@@ -178,7 +219,7 @@ pub fn run_cli(args: &[String]) {
         }
         other => {
             eprintln!(
-                "Unknown command '{other}'. Available: status, scan, bloat, security, export, backup, backups, restore, disable, enable"
+                "Unknown command '{other}'. Available: status, scan, bloat, security, storage, connect, pair, export, backup, backups, restore, disable, enable"
             );
         }
     }

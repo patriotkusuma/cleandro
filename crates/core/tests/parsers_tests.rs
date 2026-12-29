@@ -214,3 +214,17 @@ Current Device Policy Manager state:
         ]
     );
 }
+
+#[test]
+fn parses_du_sk_sorted_descending() {
+    let raw = "
+512000\t/sdcard/Pictures
+2048000\t/sdcard/DCIM
+102400\t/sdcard/Music
+";
+    let folders = parsers::parse_du_sk(raw);
+    assert_eq!(folders.len(), 3);
+    assert_eq!(folders[0].path, "/sdcard/DCIM");
+    assert_eq!(folders[0].size_bytes, 2_048_000 * 1024);
+    assert_eq!(folders[2].path, "/sdcard/Music");
+}

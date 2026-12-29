@@ -1,7 +1,7 @@
 use crate::error::{CoreError, Result};
 use crate::models::{
-    ConnectedDevice, DeviceProfile, HealthSnapshot, PackageActionResult, PackageEntry, PackageMeta,
-    SecurityAudit,
+    ConnectedDevice, DeviceProfile, FolderSize, HealthSnapshot, PackageActionResult, PackageEntry,
+    PackageMeta, SecurityAudit,
 };
 use crate::parsers;
 use std::collections::HashSet;
@@ -309,5 +309,27 @@ impl AdbClient {
     /// Reboots the connected device cleanly via `adb reboot`.
     pub fn reboot_device(&self, serial: &str) -> Result<String> {
         self.run(&["-s", serial, "reboot"])
+    }
+
+    /// Scans common top-level user media directories under `/sdcard/` using `du -sk`.
+    pub fn scan_storage_folders(&self, serial: &str) -> Vec<FolderSize> {
+        let cmd = concat!(
+            "du -sk ",
+            "/sdcard/DCIM /sdcard/Download /sdcard/Pictures /sdcard/Movies ",
+            "/sdcard/Documents /sdcard/Music /sdcard/Android/media/com.whatsapp ",
+            "2>/dev/null"
+        );
+        let raw = self.shell(serial, cmd).unwrap_or_default();
+        parsers::parse_du_sk(&raw)
+    }
+
+    /// Connects to an Android device over Wireless Debugging / TCP ADB (`ip:port`).
+    pub fn connect_wireless(&self, addr: &str) -> Result<String> {
+        self.run(&["connect", addr])
+    }
+
+    /// Pairs with an Android device using a Wireless Debugging pairing code (`ip:port`).
+    pub fn pair_wireless(&self, addr: &str, code: &str) -> Result<String> {
+        self.run(&["pair", addr, code])
     }
 }
