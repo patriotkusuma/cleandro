@@ -109,3 +109,35 @@ fn unknown_system_package_defaults_to_keep() {
     assert_eq!(unknown.recommended_action, RecommendedAction::Keep);
     assert!(!unknown.from_database);
 }
+
+#[test]
+fn database_has_no_duplicate_ids_and_required_bilingual_fields() {
+    let mut seen = std::collections::HashSet::new();
+    for entry in std::fs::read_dir(data_dir()).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().and_then(|s| s.to_str()) != Some("json") {
+            continue;
+        }
+        let raw = std::fs::read_to_string(&path).unwrap();
+        let file: cleandro_rules::RuleFile = serde_json::from_str(&raw).unwrap();
+        for rule in file.packages {
+            assert!(
+                seen.insert(rule.id.clone()),
+                "duplicate package rule id '{}' found in {}",
+                rule.id,
+                path.display()
+            );
+            assert!(!rule.label.trim().is_empty(), "empty label for {}", rule.id);
+            assert!(
+                rule.summary.get("id").is_some_and(|s| !s.trim().is_empty()),
+                "missing summary.id for {}",
+                rule.id
+            );
+            assert!(
+                rule.summary.get("en").is_some_and(|s| !s.trim().is_empty()),
+                "missing summary.en for {}",
+                rule.id
+            );
+        }
+    }
+}
