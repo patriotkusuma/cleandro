@@ -1,7 +1,11 @@
 {
   "schema_version": 1,
   "brand": "samsung",
-  "region_tags": ["XID", "ID", "GLOBAL"],
+  "region_tags": [
+    "XID",
+    "ID",
+    "GLOBAL"
+  ],
   "packages": [
     {
       "id": "com.aura.oobe.samsung.gl",
@@ -15,7 +19,10 @@
         "en": "Sponsored app recommender and silent installer. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.app.omcagent",
@@ -29,7 +36,10 @@
         "en": "Automatic downloader for regional/carrier pre-installed apps. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.mapsagent",
@@ -43,7 +53,10 @@
         "en": "Regional Samsung app recommendation agent. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.rubin.app",
@@ -57,7 +70,10 @@
         "en": "Collects usage patterns for personalized suggestions and ads. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.dynamiclock",
@@ -71,7 +87,10 @@
         "en": "Rotating lock screen wallpapers often showing news or promos."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.game.gamehome",
@@ -85,7 +104,10 @@
         "en": "Samsung gaming hub that frequently displays game ads and promos."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.aremoji",
@@ -99,7 +121,10 @@
         "en": "AR Emoji avatar feature. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.aremojieditor",
@@ -113,7 +138,9 @@
         "en": "AR Emoji editor. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.stickercenter",
@@ -127,7 +154,10 @@
         "en": "Samsung sticker store/center for camera and keyboard."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.kidsinstaller",
@@ -141,7 +171,10 @@
         "en": "Samsung Kids promotional stub installer. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.sec.android.app.kidshome",
@@ -155,7 +188,9 @@
         "en": "Samsung Kids mode. Safe to disable if not used by children."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.app.watchmanagerstub",
@@ -169,7 +204,10 @@
         "en": "Galaxy Wearable stub installer if you do not use a Samsung watch."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.app.watchmanager",
@@ -183,7 +221,9 @@
         "en": "Companion app for Galaxy Watch/Buds. Disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.voc",
@@ -197,7 +237,10 @@
         "en": "Samsung community and promo app that frequently sends notifications."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.warrantycare",
@@ -211,7 +254,9 @@
         "en": "Samsung Care+ warranty info and promotions."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.knox.analytics.uploader",
@@ -225,7 +270,10 @@
         "en": "Sends Knox analytics telemetry. Does not disable Knox security itself."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.sec.android.diagmonagent",
@@ -239,7 +287,10 @@
         "en": "Background Samsung diagnostic and error reporting agent."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.dqagent",
@@ -253,7 +304,10 @@
         "en": "Samsung device quality telemetry agent."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.svcagent",
@@ -267,7 +321,9 @@
         "en": "Background Samsung support service agent."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.oneconnect",
@@ -281,7 +337,10 @@
         "en": "Samsung smart home controller. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.app.parentalcare",
@@ -295,7 +354,9 @@
         "en": "Samsung parental controls. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.drivingplus",
@@ -309,7 +370,9 @@
         "en": "Samsung driving mode assistant."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.app.spage",
@@ -323,7 +386,10 @@
         "en": "News and games feed on the leftmost Samsung home screen page."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.mygalaxy.service",
@@ -337,7 +403,9 @@
         "en": "My Galaxy promotional recommendation service."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.sree",
@@ -351,7 +419,10 @@
         "en": "Samsung Global Goals ad-supported app."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.bixby.agent",
@@ -365,7 +436,9 @@
         "en": "Samsung Bixby voice assistant. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.bixby.wakeup",
@@ -379,7 +452,9 @@
         "en": "Background wake-word listener for Bixby."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.hiya.star",
@@ -392,8 +467,12 @@
         "id": "Membantu mendeteksi telepon spam/penipuan. Disarankan tetap aktif untuk orang tua.",
         "en": "Helps flag spam/scam calls. Recommended to keep enabled for elderly users."
       },
-      "blocked_in_profiles": ["elderly_banking"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.app.find",
@@ -406,8 +485,12 @@
         "id": "Pelacak HP jika hilang/terselip. Disarankan tetap aktif.",
         "en": "Device finder for lost phones. Recommended to keep enabled."
       },
-      "blocked_in_profiles": ["elderly_banking"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.sec.android.app.samsungapps",
@@ -420,8 +503,13 @@
         "id": "Masih diperlukan untuk update aplikasi sistem Samsung. Cukup matikan notifikasi promonya.",
         "en": "Needed to update Samsung system apps. Prefer muting promo notifications instead."
       },
-      "blocked_in_profiles": ["elderly_banking"],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.samsung.android.game.gos",
@@ -435,7 +523,333 @@
         "en": "Manages gaming performance and thermals. Keep enabled if you play heavy games."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.arzone",
+      "label": "AR Zone",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Hub fitur AR kamera Samsung. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "Samsung camera AR hub. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.livestickers",
+      "label": "Deco Pic",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Stiker & filter kamera Deco Pic.",
+        "en": "Samsung Deco Pic stickers and filters."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.themestore",
+      "label": "Galaxy Themes",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Toko tema Samsung yang sering menampilkan promo.",
+        "en": "Samsung theme store with frequent promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.ecomm.global.gbr",
+      "label": "Samsung Shop",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Aplikasi belanja resmi Samsung yang sering mengirim notifikasi promo.",
+        "en": "Samsung Shop app known for promo notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.app.tips",
+      "label": "Samsung Tips",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Panduan & saran tips Samsung.",
+        "en": "Samsung Tips tutorial and promo app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.app.smartswitchassistant",
+      "label": "Smart Switch Assistant",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Asisten pindah data HP Samsung. Hanya diperlukan saat migrasi.",
+        "en": "Samsung data migration assistant. Needed only when switching phones."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.sec.android.easyMover",
+      "label": "Smart Switch",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi pindah data Samsung Smart Switch.",
+        "en": "Samsung Smart Switch transfer app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.sec.android.easyMover.Agent",
+      "label": "Smart Switch Agent",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Agen latar belakang Smart Switch.",
+        "en": "Background agent for Smart Switch."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.game.gametools",
+      "label": "Game Booster",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Overlay pengatur performa saat bermain game.",
+        "en": "In-game overlay toolbar for Samsung devices."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.service.peoplestripe",
+      "label": "People Edge",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Panel kontak cepat di Edge Panel.",
+        "en": "Contacts shortcut panel inside Edge Panels."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.app.cocktailbarservice",
+      "label": "Edge Panels",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Bilah samping Edge Panel Samsung.",
+        "en": "Samsung Edge Panels sidebar."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.bixbyvision.framework",
+      "label": "Bixby Vision",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Fitur pemindai gambar Bixby Vision.",
+        "en": "Bixby Vision image scanner framework."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.visionintelligence",
+      "label": "Bixby Vision Intelligence",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Komponen AI Bixby Vision.",
+        "en": "Bixby Vision AI component."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.app.reminder",
+      "label": "Samsung Reminder",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi pengingat bawaan Samsung.",
+        "en": "Built-in Samsung Reminder app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.fast",
+      "label": "Samsung Secure Wi-Fi",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan VPN/Wi-Fi berbayar Samsung.",
+        "en": "Samsung subscription Wi-Fi privacy service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.mdx",
+      "label": "Link to Windows Service",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Koneksi HP Samsung ke Windows Phone Link.",
+        "en": "Windows Phone Link companion service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.samsung.android.smartmirroring",
+      "label": "Smart View",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Fitur screen mirroring ke TV Samsung/Miracast.",
+        "en": "Screen mirroring service for Smart TVs."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.forest",
+      "label": "Digital Wellbeing",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pelacak waktu layar & kontrol fokus.",
+        "en": "Screen time tracker and focus controls."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.app.dressroom",
+      "label": "Wallpaper & Style",
+      "category": "optional_feature",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengaturan wallpaper bawaan One UI. Jangan dihapus jika suka ganti wallpaper.",
+        "en": "One UI wallpaper picker and style settings."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.samsung.android.fmm",
+      "label": "Find My Mobile",
+      "category": "security",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan pelacak HP Samsung jika hilang.",
+        "en": "Samsung Find My Mobile anti-theft service."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     }
   ]
 }

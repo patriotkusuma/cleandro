@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "oppo_realme",
-  "region_tags": ["ID", "GLOBAL"],
+  "region_tags": [
+    "ID",
+    "GLOBAL"
+  ],
   "packages": [
     {
       "id": "com.heytap.market",
@@ -15,7 +18,9 @@
         "en": "Alternative app market on OPPO/Realme devices with frequent ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.oppo.market",
@@ -29,7 +34,9 @@
         "en": "Legacy OPPO app market."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.heytap.browser",
@@ -43,7 +50,9 @@
         "en": "Built-in ColorOS/Realme UI browser with news feed and ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.heytap.pictorial",
@@ -57,7 +66,9 @@
         "en": "Lock screen magazine showing rotating articles and promos."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.nearme.gamecenter",
@@ -71,7 +82,9 @@
         "en": "Pre-installed game center with ads and notifications."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.realme.hotmkt",
@@ -85,7 +98,9 @@
         "en": "Sponsored Hot Apps & Hot Games folder on Realme home screen."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.finshell.fin",
@@ -99,7 +114,281 @@
         "en": "Pre-installed financial/promotional service on select OPPO/Realme phones."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.heytap.cloud",
+      "label": "HeyTap Cloud",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan cloud OPPO/Realme.",
+        "en": "OPPO/Realme cloud backup service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.heytap.music",
+      "label": "HeyTap Music",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Pemutar musik bawaan OPPO/Realme dengan rekomendasi online.",
+        "en": "OPPO/Realme music player with online recommendations."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.heytap.usercenter",
+      "label": "HeyTap Account",
+      "category": "optional_feature",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Akun HeyTap/OPPO untuk sinkronisasi & cloud.",
+        "en": "HeyTap account center for sync and cloud."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.heytap.themestore",
+      "label": "Theme Store (OPPO/Realme)",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko tema OPPO/Realme yang sering mengirim notifikasi promo.",
+        "en": "OPPO/Realme theme store with frequent promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.gamespace",
+      "label": "Game Space",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Pengatur mode game ColorOS/Realme UI.",
+        "en": "ColorOS/Realme UI game mode hub."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.video",
+      "label": "OPPO Video",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Pemutar video bawaan ColorOS dengan feed online.",
+        "en": "ColorOS video player with online feed."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.assistantscreen",
+      "label": "Smart Assistant / Shelf",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Halaman widget & rekomendasi di layar kiri ColorOS.",
+        "en": "Left-screen widget and promo assistant on ColorOS."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.childrenspace",
+      "label": "Kids Space (ColorOS)",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Mode anak bawaan ColorOS.",
+        "en": "Built-in ColorOS kids mode."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.floatassistant",
+      "label": "Assistive Ball",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Bola pintasan melayang ColorOS.",
+        "en": "Floating assistive ball shortcut."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.karaoke",
+      "label": "In-Ear Monitoring",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Fitur karaoke/monitoring suara OPPO/Realme.",
+        "en": "Karaoke audio monitoring feature."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.coloros.smartdrive",
+      "label": "Smart Driving",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Mode berkendara ColorOS.",
+        "en": "ColorOS driving mode."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.nearme.atlas",
+      "label": "NearMe Atlas Analytics",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan analitik & statistik OPPO/Realme.",
+        "en": "OPPO/Realme background analytics service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.nearme.statistics.rom",
+      "label": "ROM Statistics",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengirim telemetri ROM ColorOS/Realme UI.",
+        "en": "ColorOS/Realme UI telemetry uploader."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.oppo.quicksearchbox",
+      "label": "Global Search (OPPO)",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pencarian global OPPO dengan saran aplikasi sponsor.",
+        "en": "OPPO global search showing sponsored apps."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.realme.store",
+      "label": "Realme Store",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Aplikasi belanja resmi Realme dengan notifikasi promo.",
+        "en": "Official Realme Store shopping app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.realme.movieshot",
+      "label": "Realme Movie Shot",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Editor video tambahan bawaan Realme.",
+        "en": "Bundled Realme video maker."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.realme.link",
+      "label": "Realme Link",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi pendamping IoT/earbuds Realme.",
+        "en": "Companion app for Realme IoT and earbuds."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
     }
   ]
 }

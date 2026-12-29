@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "common_partners",
-  "region_tags": ["GLOBAL", "ID"],
+  "region_tags": [
+    "GLOBAL",
+    "ID"
+  ],
   "packages": [
     {
       "id": "com.facebook.appmanager",
@@ -15,7 +18,10 @@
         "en": "Background Meta updater. Does not remove WhatsApp, Facebook, or Instagram."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.facebook.services",
@@ -29,7 +35,10 @@
         "en": "Background Meta service running even when Facebook is unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.facebook.system",
@@ -43,7 +52,10 @@
         "en": "Pre-installed Meta system installer. Safe to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.android.providers.partnerbookmarks",
@@ -57,7 +69,10 @@
         "en": "Sponsored bookmarks injected into the browser."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.sec.android.app.chromecustomizations",
@@ -71,7 +86,10 @@
         "en": "OEM/partner sponsored Chrome homepage and bookmark customizations."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.google.android.adservices.api",
@@ -85,7 +103,10 @@
         "en": "Google on-device ad topics API service."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.google.android.feedback",
@@ -99,7 +120,10 @@
         "en": "Google crash and feedback reporter."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "com.google.android.apps.searchlite",
@@ -113,7 +137,9 @@
         "en": "Lightweight duplicate of the main Google app."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.microsoft.skydrive",
@@ -127,7 +153,10 @@
         "en": "Microsoft OneDrive cloud. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+      "sources": [
+        "cleandro_xid_a16_2026",
+        "uad_ng"
+      ]
     },
     {
       "id": "cn.wps.moffice_eng",
@@ -141,7 +170,249 @@
         "en": "Free office suite widely known for in-app ads and subscription prompts."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.tachyon",
+      "label": "Google Meet",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi video call Google Meet. Aman dinonaktifkan jika hanya memakai WhatsApp.",
+        "en": "Google Meet video calling app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.videos",
+      "label": "Google TV",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi film & streaming Google TV.",
+        "en": "Google TV streaming storefront."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.youtube.music",
+      "label": "YouTube Music",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Pemutar musik YouTube Music.",
+        "en": "YouTube Music streaming app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.docs",
+      "label": "Google Drive",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Penyimpanan awan Google Drive.",
+        "en": "Google Drive cloud storage."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.bard",
+      "label": "Google Gemini",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Asisten AI Gemini.",
+        "en": "Google Gemini AI assistant."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.projection.gearhead",
+      "label": "Android Auto",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan layar mobil Android Auto.",
+        "en": "Android Auto car projection service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.google.android.printservice.recommendation",
+      "label": "Print Service Recommendation",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pencari rekomendasi plugin printer di latar belakang.",
+        "en": "Background printer plugin recommender."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.android.bips",
+      "label": "Default Print Service",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan cetak bawaan Android.",
+        "en": "Built-in Android print service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.microsoft.office.outlook",
+      "label": "Microsoft Outlook",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi email Microsoft Outlook.",
+        "en": "Microsoft Outlook email client."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.microsoft.office.officehubrow",
+      "label": "Microsoft 365 (Copilot)",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Suite Microsoft 365 bawaan.",
+        "en": "Bundled Microsoft 365 hub app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.microsoft.office.word",
+      "label": "Microsoft Word",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengolah dokumen Microsoft Word.",
+        "en": "Microsoft Word document editor."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.amazon.appmanager",
+      "label": "Amazon App Manager",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Installer/pengelola sponsor Amazon pra-instal.",
+        "en": "Pre-installed Amazon sponsored app manager."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.amazon.avod.thirdpartyclient",
+      "label": "Prime Video (Preload)",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi streaming Prime Video pra-instal.",
+        "en": "Pre-installed Amazon Prime Video app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.linkedin.android",
+      "label": "LinkedIn",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Jejaring profesional LinkedIn.",
+        "en": "LinkedIn professional network app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.spotify.music",
+      "label": "Spotify",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Streaming musik Spotify.",
+        "en": "Spotify music streaming app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     }
   ]
 }

@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "regional_id",
-  "region_tags": ["ID", "XID"],
+  "region_tags": [
+    "ID",
+    "XID"
+  ],
   "packages": [
     {
       "id": "com.srin.indramayu",
@@ -15,7 +18,9 @@
         "en": "Regional promo app from Samsung R&D Indonesia."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.srin.fakfak",
@@ -29,7 +34,9 @@
         "en": "Regional preload automatically installed by Samsung OMC Agent."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.srin.garut",
@@ -43,7 +50,9 @@
         "en": "Regional preload automatically installed by Samsung OMC Agent."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.samsung.android.rajaampat",
@@ -57,7 +66,9 @@
         "en": "Regional Samsung wallet. Safe to disable if unused."
       },
       "blocked_in_profiles": [],
-      "sources": ["cleandro_xid_a16_2026"]
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.taspen.tcds",
@@ -70,8 +81,13 @@
         "id": "Aplikasi otentikasi & absen pensiunan PNS. Wajib dipertahankan.",
         "en": "Indonesian civil servant pension authentication app. Keep enabled."
       },
-      "blocked_in_profiles": ["elderly_banking", "balanced"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.mantap.pac",
@@ -84,8 +100,13 @@
         "id": "Aplikasi perbankan Mandiri Taspen. Wajib dipertahankan.",
         "en": "Bank Mandiri Taspen banking app. Keep enabled."
       },
-      "blocked_in_profiles": ["elderly_banking", "balanced"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "id.co.bri.brimo",
@@ -98,8 +119,13 @@
         "id": "Aplikasi mobile banking BRI. Wajib dipertahankan.",
         "en": "BRI mobile banking app. Keep enabled."
       },
-      "blocked_in_profiles": ["elderly_banking", "balanced"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "app.bpjs.mobile",
@@ -112,8 +138,12 @@
         "id": "Layanan BPJS Kesehatan. Jangan dihapus jika masih digunakan.",
         "en": "BPJS Kesehatan public health app. Keep if still used."
       },
-      "blocked_in_profiles": ["elderly_banking"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
     },
     {
       "id": "com.bpjstku",
@@ -126,8 +156,272 @@
         "id": "Layanan BPJS Ketenagakerjaan. Jangan dihapus jika masih digunakan.",
         "en": "BPJS Ketenagakerjaan app. Keep if still used."
       },
-      "blocked_in_profiles": ["elderly_banking"],
-      "sources": ["cleandro_xid_a16_2026"]
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.bca",
+      "label": "BCA mobile",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking BCA. Wajib dipertahankan.",
+        "en": "BCA mobile banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "com.bca.mybca.omni.android",
+      "label": "myBCA",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi perbankan myBCA. Wajib dipertahankan.",
+        "en": "myBCA banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "id.bmri.livin",
+      "label": "Livin by Mandiri",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking Bank Mandiri. Wajib dipertahankan.",
+        "en": "Bank Mandiri Livin app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "id.bni.wondr",
+      "label": "wondr by BNI",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking BNI generasi baru. Wajib dipertahankan.",
+        "en": "BNI wondr banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "com.bsi.mobile",
+      "label": "BSI Mobile",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking Bank Syariah Indonesia. Wajib dipertahankan.",
+        "en": "Bank Syariah Indonesia banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "id.co.cimbniaga.mobile.android",
+      "label": "OCTO Mobile (CIMB)",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking CIMB Niaga. Wajib dipertahankan.",
+        "en": "CIMB Niaga banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "com.jago.digitalBanking",
+      "label": "Bank Jago",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi bank digital Jago. Wajib dipertahankan.",
+        "en": "Bank Jago digital banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "com.seabank.id",
+      "label": "SeaBank Indonesia",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi bank digital SeaBank. Wajib dipertahankan.",
+        "en": "SeaBank digital banking app. Keep enabled."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking",
+        "balanced"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "id.dana",
+      "label": "DANA",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Dompet digital DANA.",
+        "en": "DANA e-wallet app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "ovo.id",
+      "label": "OVO",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Dompet digital OVO.",
+        "en": "OVO e-wallet app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "com.gojek.gopay",
+      "label": "GoPay",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Dompet digital GoPay.",
+        "en": "GoPay e-wallet app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "com.icon.pln123",
+      "label": "PLN Mobile",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan listrik resmi PLN Mobile.",
+        "en": "Official PLN electricity service app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "cleandro_xid_a16_2026"
+      ]
+    },
+    {
+      "id": "id.go.kemkes.satusehat",
+      "label": "SATUSEHAT Mobile",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi layanan kesehatan resmi Kemenkes RI.",
+        "en": "Official Indonesian Ministry of Health app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
+    },
+    {
+      "id": "id.go.pajak.djp",
+      "label": "DJP Online / M-Pajak",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi layanan perpajakan resmi DJP.",
+        "en": "Official Indonesian tax service app."
+      },
+      "blocked_in_profiles": [
+        "elderly_banking"
+      ],
+      "sources": [
+        "indonesia_banking_whitelist"
+      ]
     }
   ]
 }

@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "vivo",
-  "region_tags": ["ID", "GLOBAL"],
+  "region_tags": [
+    "ID",
+    "GLOBAL"
+  ],
   "packages": [
     {
       "id": "com.bbk.appstore",
@@ -15,7 +18,9 @@
         "en": "Vivo pre-installed app store known for promo notifications."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.vivo.browser",
@@ -29,7 +34,9 @@
         "en": "Vivo default browser with news feeds and ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.vivo.gamecube",
@@ -43,7 +50,9 @@
         "en": "Pre-installed Vivo game center."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.vivo.globalsearch",
@@ -57,7 +66,9 @@
         "en": "Vivo global search often surfacing sponsored app suggestions."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.vivo.hybrid",
@@ -71,7 +82,217 @@
         "en": "Vivo quick-app framework often displaying sponsored content."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.gamewatch",
+      "label": "Vivo Game Watch",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan statistik & mode game Vivo.",
+        "en": "Vivo gaming analytics helper."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.easyshare",
+      "label": "EasyShare",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi pindah data Vivo EasyShare.",
+        "en": "Vivo EasyShare file transfer app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.magazine",
+      "label": "Lockscreen Poster (Vivo)",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Poster majalah layar kunci Vivo yang berisi artikel/promo.",
+        "en": "Vivo lock screen poster feed."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.newsreader",
+      "label": "Vivo News Reader",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pembaca berita bawaan Vivo dengan notifikasi iklan.",
+        "en": "Pre-installed Vivo news app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.nps",
+      "label": "Vivo Feedback (NPS)",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Survei kepuasan & telemetri Vivo.",
+        "en": "Vivo NPS feedback survey daemon."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.space",
+      "label": "Vivo.com / Space",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi promo & komunitas resmi Vivo.",
+        "en": "Official Vivo promo and community app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.tips",
+      "label": "Vivo Tips",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi tips & tutorial bawaan Vivo.",
+        "en": "Pre-installed Vivo tips app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.website",
+      "label": "Vivo Website Shortcut",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Pintasan situs resmi Vivo.",
+        "en": "Pre-installed Vivo website app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.appfilter",
+      "label": "Vivo App Filter",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Komponen pemfilteran aplikasi bawaan Vivo.",
+        "en": "Vivo background app filter helper."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.vivo.pushservice",
+      "label": "Vivo Push Service",
+      "category": "telemetry",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan push notifikasi sistem Vivo.",
+        "en": "Vivo system push notification service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.bbk.cloud",
+      "label": "Vivo Cloud",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Backup & sinkronisasi Vivo Cloud.",
+        "en": "Vivo Cloud sync and backup."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.bbk.theme",
+      "label": "iTheme (Vivo)",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Toko tema Vivo dengan iklan & promo tema berbayar.",
+        "en": "Vivo theme store with promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.iqoo.engineermode",
+      "label": "iQOO Engineer Mode",
+      "category": "system_tuning",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Mode diagnosa teknisi bawaan Vivo/iQOO.",
+        "en": "Factory diagnostic mode on Vivo/iQOO devices."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
     }
   ]
 }

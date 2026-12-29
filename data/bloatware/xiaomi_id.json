@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "xiaomi",
-  "region_tags": ["ID", "GLOBAL"],
+  "region_tags": [
+    "ID",
+    "GLOBAL"
+  ],
   "packages": [
     {
       "id": "com.miui.msa.global",
@@ -15,7 +18,9 @@
         "en": "Primary source of system ads on MIUI/HyperOS. Strongly recommended to disable."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.miui.analytics",
@@ -29,7 +34,9 @@
         "en": "Background analytics and tracking service on Xiaomi devices."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.miui.daemon",
@@ -43,7 +50,9 @@
         "en": "Xiaomi background statistics collection daemon."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.xiaomi.mipicks",
@@ -57,7 +66,9 @@
         "en": "Xiaomi alternative app store known for promo notifications and ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.xiaomi.glgm",
@@ -71,7 +82,9 @@
         "en": "Pre-installed Xiaomi games portal with heavy promos."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.mi.globalbrowser",
@@ -85,7 +98,9 @@
         "en": "Xiaomi default browser with news feeds and ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.miui.videoplayer",
@@ -99,7 +114,9 @@
         "en": "Built-in video player with online feed and ads."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
     },
     {
       "id": "com.miui.yellowpage",
@@ -113,7 +130,313 @@
         "en": "MIUI commercial phone directory."
       },
       "blocked_in_profiles": [],
-      "sources": ["uad_ng"]
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.bugreport",
+      "label": "MIUI Feedback / Bug Report",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pelapor bug & log sistem Xiaomi di latar belakang.",
+        "en": "Xiaomi background bug reporter and feedback tool."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.hybrid",
+      "label": "Quick Apps (MIUI)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Mesin quick-app Xiaomi yang sering memuat iklan & konten sponsor.",
+        "en": "Xiaomi quick-app engine known for ads and sponsored content."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.hybrid.accessory",
+      "label": "Quick Apps Accessory",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Layanan pendukung Quick Apps Xiaomi.",
+        "en": "Helper component for Xiaomi Quick Apps."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.miservice",
+      "label": "Services & Feedback",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan umpan balik & dukungan Xiaomi.",
+        "en": "Xiaomi services and feedback app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.player",
+      "label": "Mi Music",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pemutar musik bawaan Xiaomi dengan iklan & streaming online.",
+        "en": "Xiaomi music player with online ads and feeds."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.cleanmaster",
+      "label": "Cleaner (Xiaomi)",
+      "category": "ad_heavy_third_party",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pembersih bawaan Xiaomi yang kerap menampilkan iklan.",
+        "en": "Built-in Xiaomi cleaner known for in-app ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.cloudservice",
+      "label": "Xiaomi Cloud",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Sinkronisasi & backup Xiaomi Cloud.",
+        "en": "Xiaomi Cloud sync and backup service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.cloudbackup",
+      "label": "Xiaomi Cloud Backup",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pencadangan pengaturan ke Xiaomi Cloud.",
+        "en": "Xiaomi Cloud backup component."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.micloudsync",
+      "label": "Mi Cloud Sync",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Sinkronisasi kontak/catatan Xiaomi Cloud.",
+        "en": "Xiaomi Cloud data sync service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.xiaomi.midrop",
+      "label": "ShareMe (Mi Drop)",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Transfer file cepat Xiaomi (terkadang berisi iklan).",
+        "en": "Xiaomi file sharing app (may display ads)."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.xiaomi.payment",
+      "label": "Mi Coin / Payment",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan pembayaran koin internal Xiaomi.",
+        "en": "Xiaomi internal coin payment service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.xiaomi.discover",
+      "label": "System Apps Updater",
+      "category": "app_store",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Pembaru aplikasi sistem Xiaomi. Matikan notifikasi jika mengganggu.",
+        "en": "Updates Xiaomi system apps. Prefer muting notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.xiaomi.joyose",
+      "label": "Joyose",
+      "category": "system_tuning",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengatur performa game & thermal Xiaomi. Hati-hati menonaktifkan.",
+        "en": "Xiaomi gaming thermal and performance tuning service."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.touchassistant",
+      "label": "Quick Ball",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Tombol pintasan melayang Quick Ball MIUI.",
+        "en": "MIUI floating Quick Ball shortcut."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.weather2",
+      "label": "Mi Weather",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi cuaca bawaan Xiaomi.",
+        "en": "Built-in Xiaomi weather app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.compass",
+      "label": "Mi Compass",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi kompas bawaan Xiaomi.",
+        "en": "Built-in Xiaomi compass app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.notes",
+      "label": "Mi Notes",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi catatan bawaan Xiaomi.",
+        "en": "Built-in Xiaomi notes app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.miui.fm",
+      "label": "FM Radio",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi radio FM bawaan Xiaomi.",
+        "en": "Built-in FM Radio app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.android.browser",
+      "label": "Mi Browser (Legacy)",
+      "category": "browser",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan lama MIUI dengan iklan & berita.",
+        "en": "Legacy MIUI browser with ads and news feeds."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "uad_ng"
+      ]
     }
   ]
 }

@@ -27,17 +27,20 @@ fn pkg(id: &str, is_system: bool) -> PackageEntry {
 fn loads_all_curated_databases_cleanly() {
     let engine = RuleEngine::load_from_dir(data_dir()).expect("rule database must be valid JSON");
     assert!(
-        engine.len() >= 60,
-        "expected >= 60 curated rules, got {}",
+        engine.len() >= 180,
+        "expected >= 180 curated rules, got {}",
         engine.len()
     );
-    // Spot check major Indonesian OEMs
+    // Spot check major Indonesian OEMs & banking whitelist
     assert!(engine.get("com.aura.oobe.samsung.gl").is_some());
     assert!(engine.get("com.miui.msa.global").is_some());
     assert!(engine.get("com.heytap.market").is_some());
     assert!(engine.get("com.bbk.appstore").is_some());
     assert!(engine.get("com.transsion.ahagames").is_some());
     assert!(engine.get("com.srin.indramayu").is_some());
+    assert!(engine.get("com.bca").is_some());
+    assert!(engine.get("id.bmri.livin").is_some());
+    assert!(engine.get("id.go.kemkes.satusehat").is_some());
 }
 
 #[test]

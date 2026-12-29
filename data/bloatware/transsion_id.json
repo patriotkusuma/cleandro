@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "brand": "transsion",
-  "region_tags": ["ID", "GLOBAL"],
+  "region_tags": [
+    "ID",
+    "GLOBAL"
+  ],
   "packages": [
     {
       "id": "com.transsion.ahagames",
@@ -15,7 +18,9 @@
         "en": "Infinix/Tecno/Itel mini-game portal known for heavy ads and notifications."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research"]
+      "sources": [
+        "indonesia_market_research"
+      ]
     },
     {
       "id": "com.transsion.palmstore",
@@ -29,7 +34,9 @@
         "en": "Transsion alternative app store with frequent ad notifications."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research"]
+      "sources": [
+        "indonesia_market_research"
+      ]
     },
     {
       "id": "com.transsion.market",
@@ -43,7 +50,9 @@
         "en": "Pre-installed Transsion sponsored app market."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research"]
+      "sources": [
+        "indonesia_market_research"
+      ]
     },
     {
       "id": "com.transsion.phoenix",
@@ -57,7 +66,9 @@
         "en": "Pre-installed Transsion browser with heavy ads and news push."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research"]
+      "sources": [
+        "indonesia_market_research"
+      ]
     },
     {
       "id": "com.transsion.hiparty",
@@ -71,7 +82,9 @@
         "en": "Pre-installed Transsion party music app."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research"]
+      "sources": [
+        "indonesia_market_research"
+      ]
     },
     {
       "id": "com.opera.preinstall",
@@ -85,7 +98,218 @@
         "en": "Sponsored pre-installed Opera browser stub."
       },
       "blocked_in_profiles": [],
-      "sources": ["indonesia_market_research", "uad_ng"]
+      "sources": [
+        "indonesia_market_research",
+        "uad_ng"
+      ]
+    },
+    {
+      "id": "com.transsion.aigallery",
+      "label": "AI Gallery",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Galeri bawaan Infinix/Tecno/Itel (sering ada promo/cloud).",
+        "en": "Default Transsion gallery app (may show promos)."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.carlcare",
+      "label": "Carlcare",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi layanan servis resmi Transsion.",
+        "en": "Official Transsion service center app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.smartpanel",
+      "label": "Smart Panel",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Panel pintasan samping layar Transsion.",
+        "en": "Transsion side shortcut panel."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.folax",
+      "label": "Folax Voice Assistant",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Asisten suara bawaan Infinix/Tecno.",
+        "en": "Transsion built-in voice assistant."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.health",
+      "label": "My Health (Transsion)",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Aplikasi pelacak kesehatan bawaan Transsion.",
+        "en": "Bundled Transsion health tracker."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.magicshow",
+      "label": "Magic Show",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi hiburan/efek bawaan Transsion.",
+        "en": "Pre-installed Transsion entertainment app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.plat.appupdate",
+      "label": "Transsion App Updater",
+      "category": "adware_installer",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pengunduh/pembaru otomatis aplikasi sponsor Transsion.",
+        "en": "Auto-updater for pre-installed Transsion apps."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.trancare",
+      "label": "TranCare Telemetry",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Telemetri & laporan diagnosa latar belakang Transsion.",
+        "en": "Background telemetry service on Transsion phones."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsion.wezone",
+      "label": "WeZone",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Portal game & komunitas sponsor Transsion.",
+        "en": "Transsion sponsored game/community portal."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.transsnet.store",
+      "label": "Transsnet Store",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Varian toko aplikasi sponsor Transsion.",
+        "en": "Sponsored app store variant on Transsion phones."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "net.bat.store",
+      "label": "AHA / BAT App Store",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi/game sponsor di Infinix/Tecno/Itel.",
+        "en": "Sponsored app/game store on Infinix/Tecno/Itel."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.afmobi.boomplayer",
+      "label": "Boomplay Music",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Aplikasi musik sponsor bawaan Transsion dengan iklan.",
+        "en": "Pre-installed ad-supported Boomplay music app."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
+    },
+    {
+      "id": "com.talpa.hibrowser",
+      "label": "Hi Browser",
+      "category": "browser",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan Transsion penuh berita & notifikasi iklan.",
+        "en": "Pre-installed Transsion browser with ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": [
+        "indonesia_market_research"
+      ]
     }
   ]
 }

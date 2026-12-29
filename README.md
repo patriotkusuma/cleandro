@@ -21,8 +21,9 @@
 
 - **Aman & Reversible by Default** — menggunakan `pm disable-user --user 0`, bukan hapus permanen, dengan backup JSON otomatis sebelum perubahan.
 - **Profil Aman Lansia & Perbankan** — mengunci SMS/OTP, Knox, Play Services, kamera/biometrik, anti-spam telepon (`com.hiya.star`), pelacak HP (`samsung.android.app.find`), dan aplikasi perbankan/pensiun (`Taspen`, `Mandiri Taspen`, `BRImo`, `BPJS`).
-- **85+ Aturan Database Bloatware** — Samsung (`XID`), Xiaomi/Redmi/POCO, OPPO/Realme, Vivo, Transsion (Infinix/Tecno/Itel), layanan background Meta/Microsoft/Google, serta preload regional Indonesia (`com.srin.*`, `com.aura.oobe.samsung.gl`).
-- **Heuristik Paket Tak Dikenal** — mendeteksi izin overlay (`SYSTEM_ALERT_WINDOW`), *sideload* non-Play Store, dan partisi preload (`/prism/`, `/preload/`, `/cust/`).
+- **190+ Aturan Database Bloatware** — Samsung (`XID`), Xiaomi/Redmi/POCO (MIUI/HyperOS), OPPO/Realme (ColorOS/Realme UI), Vivo/iQOO, Transsion (Infinix/Tecno/Itel), layanan background Meta/Microsoft/Google/Amazon, regional ID (`com.srin.*`, `com.aura.oobe.samsung.gl`), plus *whitelist* bank/e-wallet/layanan publik Indonesia (`BCA`, `Livin`, `wondr`, `BSI`, `BRImo`, `Mandiri Taspen`, `Taspen`, `BPJS`, `SATUSEHAT`, `DJP`).
+- **Audit Keamanan Perbankan Lengkap** — mendeteksi izin overlay (`SYSTEM_ALERT_WINDOW`), *Accessibility Services*, *Notification Listeners* (OTP), *Active Device Admins*, *sideload* non-Play Store, dan partisi preload (`/prism/`, `/preload/`, `/cust/`).
+- **Dashboard GUI Native GPU (Rune)** — grafik KPI (RAM, Swap, Storage, Baterai/Suhu), *stacked storage breakdown chart*, distribusi risiko aplikasi, CPU load, *multi-device switcher*, *bulk clean* bloatware aman, `Trim Cache`, `Restart HP`, backup/restore snapshot, & ekspor laporan Markdown.
 - **5 Bahasa (i18n)** — Indonesia (`id`), English (`en`), Melayu (`ms`), 简体中文 (`zh`), Español (`es`).
 - **ADB Bundler + System Fallback** — mendukung `./platform-tools/` lokal atau `adb` di `PATH` sistem.
 - **Offline-First & Tanpa Telemetri** — semua analisa berjalan lokal di komputer Anda.
