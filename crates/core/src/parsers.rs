@@ -262,6 +262,48 @@ pub fn parse_overlay_ops(raw: &str) -> Vec<String> {
         .collect()
 }
 
+/// Parses colon-separated component lists returned by
+/// `settings get secure enabled_accessibility_services` or
+/// `settings get secure enabled_notification_listeners`.
+pub fn parse_component_list(raw: &str) -> Vec<String> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("null") {
+        return Vec::new();
+    }
+    trimmed
+        .split(':')
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && s.contains('.'))
+        .map(str::to_string)
+        .collect()
+}
+
+/// Parses active Device Admin package/component entries from `dumpsys device_policy`.
+pub fn parse_device_admins(raw: &str) -> Vec<String> {
+    let mut admins = Vec::new();
+    let mut in_admin_section = false;
+    for line in raw.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("Enabled Device Admins") {
+            in_admin_section = true;
+            continue;
+        }
+        if in_admin_section {
+            if trimmed.is_empty() {
+                break;
+            }
+            if let Some(pkg) = trimmed
+                .split_whitespace()
+                .next()
+                .filter(|s| s.contains('.') && s.contains('/'))
+            {
+                admins.push(pkg.trim_end_matches(':').to_string());
+            }
+        }
+    }
+    admins
+}
+
 /// Parses key metadata from `dumpsys package <id>`.
 pub fn parse_package_dump(package_id: &str, raw: &str) -> PackageMeta {
     let mut meta = PackageMeta {

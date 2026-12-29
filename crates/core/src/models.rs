@@ -208,3 +208,16 @@ pub struct BackupSnapshot {
     pub user_packages: Vec<String>,
     pub disabled_packages: Vec<String>,
 }
+
+/// Deep banking-oriented security audit collected via ADB settings & dumpsys.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SecurityAudit {
+    /// Apps granted `SYSTEM_ALERT_WINDOW` (draw over other apps).
+    pub overlay_apps: Vec<String>,
+    /// Enabled Accessibility services (high-risk vector for banking trojans).
+    pub accessibility_services: Vec<String>,
+    /// Enabled Notification Listeners (can read incoming OTP messages).
+    pub notification_listeners: Vec<String>,
+    /// Active Device Admin receivers (`dumpsys device_policy`).
+    pub device_admins: Vec<String>,
+}

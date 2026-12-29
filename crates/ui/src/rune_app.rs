@@ -214,6 +214,56 @@ impl RuneHost {
             Err(err) => self.status_toast = Some((err, true)),
         }
     }
+
+    fn clean_all_safe(&mut self) {
+        match self.ctrl.disable_all_safe(Path::new(BACKUP_DIR)) {
+            Ok(res) if res.is_empty() => {
+                self.status_toast = Some((
+                    "Tidak ada bloatware Aman yang masih aktif.".to_string(),
+                    false,
+                ));
+            }
+            Ok(res) => {
+                let ok_count = res.iter().filter(|r| r.success).count();
+                self.status_toast = Some((
+                    format!(
+                        "Bulk clean selesai: {ok_count}/{} paket dinonaktifkan (auto-backup tersimpan).",
+                        res.len()
+                    ),
+                    false,
+                ));
+                let _ = self.ctrl.scan_selected_device();
+                self.reload_backups();
+            }
+            Err(err) => self.status_toast = Some((err, true)),
+        }
+    }
+
+    fn trim_caches(&mut self) {
+        match self.ctrl.trim_caches() {
+            Ok(msg) => {
+                self.status_toast = Some((msg, false));
+                let _ = self.ctrl.scan_selected_device();
+            }
+            Err(err) => self.status_toast = Some((err, true)),
+        }
+    }
+
+    fn reboot_device(&mut self) {
+        match self.ctrl.reboot_selected_device() {
+            Ok(msg) => self.status_toast = Some((msg, false)),
+            Err(err) => self.status_toast = Some((err, true)),
+        }
+    }
+
+    fn select_device(&mut self, serial: String) {
+        match self.ctrl.select_device(serial) {
+            Ok(()) => {
+                self.status_toast = Some(("Berpindah perangkat & selesai scan.".into(), false))
+            }
+            Err(err) => self.status_toast = Some((err, true)),
+        }
+    }
 }
 
 fn c(rgb: Rgb) -> Color {
@@ -651,6 +701,80 @@ fn dashboard_screen(host: &RuneHost) -> El {
     };
 
     let mut page = col().w_full().gap(Spacing::LG);
+
+    // Quick device switcher when multiple Android devices are connected.
+    if s.devices.len() > 1 {
+        let mut switcher = row().center_y().gap(Spacing::SM);
+        for d in &s.devices {
+            let active = s.selected_serial.as_deref() == Some(d.serial.as_str());
+            let ser = d.serial.clone();
+            let dkey: &'static str = Box::leak(format!("dev-{}", d.serial).into_boxed_str());
+            switcher = switcher.child(action_btn(
+                dkey,
+                format!("📱 {}", d.model.as_deref().unwrap_or(&d.serial)),
+                if active {
+                    c(p.accent)
+                } else {
+                    c(p.surface_elevated)
+                },
+                if active { c_white() } else { c(p.text_primary) },
+                move |h: &mut RuneHost| h.select_device(ser.clone()),
+            ));
+        }
+        page = page.child(switcher);
+    }
+
+    // Quick optimization action bar (Trim Cache + Reboot + Bulk Clean Safe).
+    let safe_enabled_count = s
+        .classifications
+        .iter()
+        .zip(s.packages.iter())
+        .filter(|(cl, pkg)| pkg.is_enabled && cl.risk == RiskLevel::Safe && !cl.locked)
+        .count();
+    let quick_actions = card(
+        &p,
+        row()
+            .w_full()
+            .center_y()
+            .justify_between()
+            .gap(Spacing::MD)
+            .child(
+                col()
+                    .gap(2.0)
+                    .child(text("Aksi Cepat Optimasi").font(F_H2).color(c(p.text_primary)))
+                    .child(
+                        text("Aman untuk perbankan — perubahan bloatware selalu membuat backup otomatis.")
+                            .font(F_LABEL)
+                            .color(c(p.text_secondary)),
+                    ),
+            )
+            .child(
+                row()
+                    .gap(Spacing::SM)
+                    .child(action_btn(
+                        "dash-clean-safe",
+                        format!("🧹 Bersihkan Aman ({safe_enabled_count})"),
+                        c_green().alpha(0.16),
+                        c_green(),
+                        |h: &mut RuneHost| h.clean_all_safe(),
+                    ))
+                    .child(action_btn(
+                        "dash-trim-cache",
+                        "✨ Trim Cache",
+                        c_blue().alpha(0.16),
+                        c_blue(),
+                        |h: &mut RuneHost| h.trim_caches(),
+                    ))
+                    .child(action_btn(
+                        "dash-reboot",
+                        "↻ Restart HP",
+                        c_amber().alpha(0.16),
+                        c_amber(),
+                        |h: &mut RuneHost| h.reboot_device(),
+                    )),
+            ),
+    );
+    page = page.child(quick_actions);
 
     // Warning banners if storage high or uptime >= 7 days.
     for w in s.health_warnings() {
@@ -1097,10 +1221,39 @@ fn bloatware_screen(host: &RuneHost) -> El {
         ));
     }
 
+    let safe_enabled_count = s
+        .classifications
+        .iter()
+        .zip(s.packages.iter())
+        .filter(|(cl, pkg)| pkg.is_enabled && cl.risk == RiskLevel::Safe && !cl.locked)
+        .count();
+
+    let header_bar = row()
+        .w_full()
+        .center_y()
+        .justify_between()
+        .gap(Spacing::MD)
+        .child(filters)
+        .child(action_btn(
+            "bloat-clean-safe",
+            format!("🧹 Bersihkan Semua Aman ({safe_enabled_count})"),
+            if safe_enabled_count > 0 {
+                c_green()
+            } else {
+                c(p.surface_elevated)
+            },
+            if safe_enabled_count > 0 {
+                c_white()
+            } else {
+                c(p.text_secondary)
+            },
+            |h: &mut RuneHost| h.clean_all_safe(),
+        ));
+
     col()
         .w_full()
         .gap(Spacing::MD)
-        .child(filters)
+        .child(header_bar)
         .child(
             text(format!("Menampilkan {shown} paket"))
                 .font(F_LABEL)
@@ -1109,9 +1262,65 @@ fn bloatware_screen(host: &RuneHost) -> El {
         .child(list)
 }
 
+fn component_list_card(
+    p: &crate::theme::ColorPalette,
+    title: &'static str,
+    empty_msg: &'static str,
+    items: &[String],
+    danger_color: Color,
+) -> El {
+    let mut list = col().w_full().gap(6.0);
+    if items.is_empty() {
+        list = list.child(text(empty_msg).font(F_BODY).color(c_green()));
+    } else {
+        for item in items {
+            list = list.child(
+                row()
+                    .w_full()
+                    .justify_between()
+                    .center_y()
+                    .padding(Spacing::SM)
+                    .radius(Radii::SM)
+                    .fill(c(p.surface_elevated))
+                    .child(text(item).font(F_MONO).color(c(p.text_primary)))
+                    .child(badge("Periksa", danger_color, danger_color.alpha(0.14))),
+            );
+        }
+    }
+    card(
+        p,
+        col()
+            .w_full()
+            .gap(Spacing::MD)
+            .child(
+                row()
+                    .w_full()
+                    .justify_between()
+                    .center_y()
+                    .child(text(title).font(F_H2).color(c(p.text_primary)))
+                    .child(badge(
+                        format!("{}", items.len()),
+                        if items.is_empty() {
+                            c_green()
+                        } else {
+                            danger_color
+                        },
+                        (if items.is_empty() {
+                            c_green()
+                        } else {
+                            danger_color
+                        })
+                        .alpha(0.14),
+                    )),
+            )
+            .child(list),
+    )
+}
+
 fn security_screen(host: &RuneHost) -> El {
     let s = &host.ctrl.state;
     let p = s.theme.palette();
+    let audit = &s.security_audit;
 
     let overlays: Vec<_> = s
         .packages
@@ -1120,7 +1329,7 @@ fn security_screen(host: &RuneHost) -> El {
         .collect();
     let locked: Vec<_> = s.classifications.iter().filter(|cl| cl.locked).collect();
 
-    let summary = row()
+    let summary_row_1 = row()
         .w_full()
         .gap(Spacing::LG)
         .child(kpi_card(
@@ -1138,10 +1347,40 @@ fn security_screen(host: &RuneHost) -> El {
         ))
         .child(kpi_card(
             &p,
-            "🔒",
-            "Paket Terkunci Profil",
-            format!("{} paket", locked.len()),
-            format!("Profil: {}", profile_label(s.profile)),
+            "👁",
+            "Accessibility Service",
+            format!("{} aktif", audit.accessibility_services.len()),
+            "Vektor utama malware perbankan".into(),
+            (audit.accessibility_services.len() as f32 / 5.0).min(1.0),
+            if audit.accessibility_services.is_empty() {
+                c_green()
+            } else {
+                c_amber()
+            },
+        ));
+
+    let summary_row_2 = row()
+        .w_full()
+        .gap(Spacing::LG)
+        .child(kpi_card(
+            &p,
+            "💬",
+            "Notification Listener (OTP)",
+            format!("{} aktif", audit.notification_listeners.len()),
+            "Bisa membaca isi notifikasi SMS/OTP".into(),
+            (audit.notification_listeners.len() as f32 / 5.0).min(1.0),
+            if audit.notification_listeners.is_empty() {
+                c_green()
+            } else {
+                c_amber()
+            },
+        ))
+        .child(kpi_card(
+            &p,
+            "🛡",
+            "Device Admin & Locked",
+            format!("{} / {}", audit.device_admins.len(), locked.len()),
+            format!("Admin aktif / Terkunci profil {}", profile_label(s.profile)),
             (locked.len() as f32 / s.packages.len().max(1) as f32).min(1.0),
             c_teal(),
         ));
@@ -1208,7 +1447,8 @@ fn security_screen(host: &RuneHost) -> El {
     col()
         .w_full()
         .gap(Spacing::LG)
-        .child(summary)
+        .child(summary_row_1)
+        .child(summary_row_2)
         .child(card(
             &p,
             col()
@@ -1220,6 +1460,27 @@ fn security_screen(host: &RuneHost) -> El {
                         .color(c(p.text_primary)),
                 )
                 .child(overlay_list),
+        ))
+        .child(component_list_card(
+            &p,
+            "Accessibility Services Aktif (Anti-Trojan Bank)",
+            "✓ Tidak ada layanan Accessibility pihak ketiga yang aktif.",
+            &audit.accessibility_services,
+            c_amber(),
+        ))
+        .child(component_list_card(
+            &p,
+            "Notification Listeners Aktif (Akses Baca OTP)",
+            "✓ Tidak ada pembaca notifikasi aktif.",
+            &audit.notification_listeners,
+            c_amber(),
+        ))
+        .child(component_list_card(
+            &p,
+            "Active Device Admins",
+            "✓ Tidak ada Device Admin aktif yang terdeteksi.",
+            &audit.device_admins,
+            c_blue(),
         ))
         .child(card(
             &p,

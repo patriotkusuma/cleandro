@@ -183,3 +183,34 @@ fn saves_and_loads_backup_snapshot() {
     assert_eq!(loaded.disabled_packages, vec!["com.aura.oobe.samsung.gl"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn parses_accessibility_notification_listeners_and_device_admins() {
+    assert!(parsers::parse_component_list("null").is_empty());
+    assert!(parsers::parse_component_list("").is_empty());
+    assert_eq!(
+        parsers::parse_component_list("com.example.a/.MyA11yService:com.example.b/.OtherService"),
+        vec![
+            "com.example.a/.MyA11yService",
+            "com.example.b/.OtherService"
+        ]
+    );
+
+    let policy = r#"
+Current Device Policy Manager state:
+  Enabled Device Admins (User 0, provisioningState: 0):
+    com.google.android.gms/.mdm.receivers.MdmDeviceAdminReceiver:
+      uid=10237
+    com.samsung.android.knox.containercore/.AdminReceiver:
+      uid=5250
+
+  mPasswordOwner=-1
+"#;
+    assert_eq!(
+        parsers::parse_device_admins(policy),
+        vec![
+            "com.google.android.gms/.mdm.receivers.MdmDeviceAdminReceiver",
+            "com.samsung.android.knox.containercore/.AdminReceiver"
+        ]
+    );
+}

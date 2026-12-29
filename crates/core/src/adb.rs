@@ -1,6 +1,7 @@
 use crate::error::{CoreError, Result};
 use crate::models::{
     ConnectedDevice, DeviceProfile, HealthSnapshot, PackageActionResult, PackageEntry, PackageMeta,
+    SecurityAudit,
 };
 use crate::parsers;
 use std::collections::HashSet;
@@ -275,5 +276,38 @@ impl AdbClient {
                 message: err.to_string(),
             },
         }
+    }
+
+    /// Collects a banking-oriented security audit (overlay, accessibility, notification listeners, device admins).
+    pub fn security_audit(&self, serial: &str) -> SecurityAudit {
+        let overlay_raw = self
+            .shell(serial, "cmd appops query-op SYSTEM_ALERT_WINDOW allow")
+            .unwrap_or_default();
+        let a11y_raw = self
+            .shell(serial, "settings get secure enabled_accessibility_services")
+            .unwrap_or_default();
+        let notif_raw = self
+            .shell(serial, "settings get secure enabled_notification_listeners")
+            .unwrap_or_default();
+        let admin_raw = self
+            .shell(serial, "dumpsys device_policy")
+            .unwrap_or_default();
+
+        SecurityAudit {
+            overlay_apps: parsers::parse_overlay_ops(&overlay_raw),
+            accessibility_services: parsers::parse_component_list(&a11y_raw),
+            notification_listeners: parsers::parse_component_list(&notif_raw),
+            device_admins: parsers::parse_device_admins(&admin_raw),
+        }
+    }
+
+    /// Safely trims disposable app caches via `pm trim-caches`.
+    pub fn trim_caches(&self, serial: &str) -> Result<String> {
+        self.shell(serial, "pm trim-caches 999999999999")
+    }
+
+    /// Reboots the connected device cleanly via `adb reboot`.
+    pub fn reboot_device(&self, serial: &str) -> Result<String> {
+        self.run(&["-s", serial, "reboot"])
     }
 }

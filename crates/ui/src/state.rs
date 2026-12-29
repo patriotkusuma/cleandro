@@ -3,7 +3,9 @@
 #![allow(dead_code)]
 
 use crate::theme::ThemeMode;
-use cleandro_core::models::{ConnectedDevice, DeviceProfile, HealthSnapshot, PackageEntry};
+use cleandro_core::models::{
+    ConnectedDevice, DeviceProfile, HealthSnapshot, PackageEntry, SecurityAudit,
+};
 use cleandro_i18n::{Catalog, Language};
 use cleandro_rules::{Classification, RiskLevel, RuleEngine, SafetyProfile};
 use std::collections::BTreeSet;
@@ -65,6 +67,7 @@ pub struct AppState {
     pub health: Option<HealthSnapshot>,
     pub packages: Vec<PackageEntry>,
     pub classifications: Vec<Classification>,
+    pub security_audit: SecurityAudit,
     pub selected_packages: BTreeSet<String>,
     pub logs: Vec<String>,
     pub adb_source_label: String,
@@ -87,6 +90,7 @@ impl AppState {
             health: None,
             packages: Vec::new(),
             classifications: Vec::new(),
+            security_audit: SecurityAudit::default(),
             selected_packages: BTreeSet::new(),
             logs: Vec::new(),
             adb_source_label: "not-checked".to_string(),

@@ -95,18 +95,78 @@ impl Controller {
         let profile = client.device_profile(&serial).map_err(|e| e.to_string())?;
         let health = client.health_snapshot(&serial).map_err(|e| e.to_string())?;
         let packages = client.list_packages(&serial).map_err(|e| e.to_string())?;
+        let security_audit = client.security_audit(&serial);
 
         self.state.push_log(format!(
-            "Scanned {} ({}) — {} packages",
+            "Scanned {} ({}) — {} packages, {} a11y, {} notif listeners, {} admins",
             profile.model,
             profile.serial,
-            packages.len()
+            packages.len(),
+            security_audit.accessibility_services.len(),
+            security_audit.notification_listeners.len(),
+            security_audit.device_admins.len()
         ));
         self.state.device_profile = Some(profile);
         self.state.health = Some(health);
         self.state.packages = packages;
+        self.state.security_audit = security_audit;
         self.state.reclassify(&self.rules);
         Ok(())
+    }
+
+    pub fn select_device(&mut self, serial: String) -> Result<(), String> {
+        self.state.selected_serial = Some(serial);
+        self.scan_selected_device()
+    }
+
+    pub fn disable_all_safe(
+        &mut self,
+        backup_dir: &Path,
+    ) -> Result<Vec<PackageActionResult>, String> {
+        let targets: Vec<String> = self
+            .state
+            .classifications
+            .iter()
+            .zip(self.state.packages.iter())
+            .filter(|(c, p)| p.is_enabled && c.risk == cleandro_rules::RiskLevel::Safe && !c.locked)
+            .map(|(c, _)| c.package_id.clone())
+            .collect();
+        if targets.is_empty() {
+            return Ok(Vec::new());
+        }
+        self.disable_packages(&targets, backup_dir)
+    }
+
+    pub fn trim_caches(&mut self) -> Result<String, String> {
+        let serial = self
+            .state
+            .selected_serial
+            .clone()
+            .ok_or_else(|| self.state.t("device.none").to_string())?;
+        let client = self
+            .adb
+            .as_ref()
+            .ok_or_else(|| "ADB binary not available".to_string())?;
+        let out = client.trim_caches(&serial).map_err(|e| e.to_string())?;
+        self.state
+            .push_log(format!("Trimmed caches on {serial}: {}", out.trim()));
+        Ok("Cache sementara berhasil dibersihkan.".to_string())
+    }
+
+    pub fn reboot_selected_device(&mut self) -> Result<String, String> {
+        let serial = self
+            .state
+            .selected_serial
+            .clone()
+            .ok_or_else(|| self.state.t("device.none").to_string())?;
+        let client = self
+            .adb
+            .as_ref()
+            .ok_or_else(|| "ADB binary not available".to_string())?;
+        client.reboot_device(&serial).map_err(|e| e.to_string())?;
+        self.state
+            .push_log(format!("Reboot command sent to {serial}"));
+        Ok(format!("Perintah restart dikirim ke {serial}."))
     }
 
     pub fn create_backup(&mut self, backup_dir: &Path) -> Result<String, String> {
