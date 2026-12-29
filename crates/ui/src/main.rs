@@ -6,6 +6,7 @@
 #[cfg(not(feature = "rune-ui"))]
 mod cli;
 mod controller;
+mod report;
 #[cfg(feature = "rune-ui")]
 mod rune_app;
 mod state;

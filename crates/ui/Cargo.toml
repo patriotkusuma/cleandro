@@ -18,4 +18,5 @@ cleandro-core.workspace = true
 cleandro-rules.workspace = true
 cleandro-i18n.workspace = true
 anyhow.workspace = true
+chrono.workspace = true
 rune = { git = "https://github.com/anomalyco/rune.git", rev = "c69112b4", optional = true }

@@ -1,11 +1,14 @@
-//! Command-line interface exposing the full MVP workflow on any supported Rust toolchain.
+//! Command-line interface exposing the full MVP + Phase 2 workflow on any supported Rust toolchain.
 
 #![allow(dead_code)]
 
 use crate::controller::Controller;
+use crate::report::save_markdown_report;
+use cleandro_core::backup::load_snapshot;
 use cleandro_core::models::DeviceState;
 use cleandro_i18n::Language;
 use cleandro_rules::{RiskLevel, SafetyProfile};
+use std::fs;
 use std::path::Path;
 
 fn parse_profile(s: &str) -> SafetyProfile {
@@ -39,7 +42,7 @@ pub fn run_cli(args: &[String]) {
     let cmd = args.get(idx).map(String::as_str).unwrap_or("status");
     idx += 1;
 
-    let mut pkg_args = Vec::new();
+    let mut extra_args = Vec::new();
     while idx < args.len() {
         match args[idx].as_str() {
             "--profile" if idx + 1 < args.len() => {
@@ -51,7 +54,7 @@ pub fn run_cli(args: &[String]) {
                 idx += 2;
             }
             other => {
-                pkg_args.push(other.to_string());
+                extra_args.push(other.to_string());
                 idx += 1;
             }
         }
@@ -69,6 +72,11 @@ pub fn run_cli(args: &[String]) {
         ctrl.state.adb_source_label
     );
     println!("Loaded rules: {}", ctrl.rules.len());
+
+    if cmd == "backups" {
+        list_backups(backup_dir);
+        return;
+    }
 
     ctrl.refresh_devices();
     if ctrl.state.devices.is_empty() {
@@ -96,6 +104,21 @@ pub fn run_cli(args: &[String]) {
             Ok(()) => print_scan_report(&ctrl),
             Err(err) => eprintln!("Scan error: {err}"),
         },
+        "bloat" => match ctrl.scan_selected_device() {
+            Ok(()) => print_bloat_list(&ctrl, extra_args.first().map(String::as_str)),
+            Err(err) => eprintln!("Bloat list error: {err}"),
+        },
+        "security" => match ctrl.scan_selected_device() {
+            Ok(()) => print_security_audit(&ctrl),
+            Err(err) => eprintln!("Security audit error: {err}"),
+        },
+        "export" => match ctrl
+            .scan_selected_device()
+            .and_then(|()| save_markdown_report(&ctrl, backup_dir))
+        {
+            Ok(path) => println!("Report exported to: {}", path.display()),
+            Err(err) => eprintln!("Export error: {err}"),
+        },
         "backup" => match ctrl
             .scan_selected_device()
             .and_then(|()| ctrl.create_backup(backup_dir))
@@ -103,8 +126,15 @@ pub fn run_cli(args: &[String]) {
             Ok(path) => println!("Backup saved to: {path}"),
             Err(err) => eprintln!("Backup error: {err}"),
         },
+        "restore" => {
+            let Some(path_str) = extra_args.first() else {
+                eprintln!("Usage: cleandro restore <snapshot.json>");
+                return;
+            };
+            restore_from_snapshot(&mut ctrl, Path::new(path_str));
+        }
         "disable" => {
-            if pkg_args.is_empty() {
+            if extra_args.is_empty() {
                 eprintln!(
                     "Usage: cleandro disable <package_id...> [--profile elderly_banking|balanced|aggressive]"
                 );
@@ -112,7 +142,7 @@ pub fn run_cli(args: &[String]) {
             }
             match ctrl
                 .scan_selected_device()
-                .and_then(|()| ctrl.disable_packages(&pkg_args, backup_dir))
+                .and_then(|()| ctrl.disable_packages(&extra_args, backup_dir))
             {
                 Ok(results) => {
                     for r in results {
@@ -128,11 +158,11 @@ pub fn run_cli(args: &[String]) {
             }
         }
         "enable" => {
-            if pkg_args.is_empty() {
+            if extra_args.is_empty() {
                 eprintln!("Usage: cleandro enable <package_id...>");
                 return;
             }
-            match ctrl.enable_packages(&pkg_args) {
+            match ctrl.enable_packages(&extra_args) {
                 Ok(results) => {
                     for r in results {
                         println!(
@@ -148,9 +178,139 @@ pub fn run_cli(args: &[String]) {
         }
         other => {
             eprintln!(
-                "Unknown command '{other}'. Available: status, scan, backup, disable, enable"
+                "Unknown command '{other}'. Available: status, scan, bloat, security, export, backup, backups, restore, disable, enable"
             );
         }
+    }
+}
+
+fn list_backups(backup_dir: &Path) {
+    println!("\nSaved snapshots in {}:", backup_dir.display());
+    let Ok(entries) = fs::read_dir(backup_dir) else {
+        println!("  (none yet)");
+        return;
+    };
+    let mut files: Vec<_> = entries
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))
+        .collect();
+    files.sort();
+    if files.is_empty() {
+        println!("  (none yet)");
+        return;
+    }
+    for path in files {
+        println!("  - {}", path.display());
+    }
+}
+
+fn restore_from_snapshot(ctrl: &mut Controller, snapshot_path: &Path) {
+    let snap = match load_snapshot(snapshot_path) {
+        Ok(s) => s,
+        Err(err) => {
+            eprintln!("Failed to read snapshot: {err}");
+            return;
+        }
+    };
+    if let Err(err) = ctrl.scan_selected_device() {
+        eprintln!("Scan error: {err}");
+        return;
+    }
+    let to_enable: Vec<String> = ctrl
+        .state
+        .packages
+        .iter()
+        .filter(|p| !p.is_enabled && !snap.disabled_packages.contains(&p.id))
+        .map(|p| p.id.clone())
+        .collect();
+    if to_enable.is_empty() {
+        println!("Device already matches snapshot disabled state.");
+        return;
+    }
+    println!("Restoring {} package(s) from snapshot...", to_enable.len());
+    match ctrl.enable_packages(&to_enable) {
+        Ok(results) => {
+            for r in results {
+                println!(
+                    "  [{}] {} — {}",
+                    if r.success { "OK" } else { "ERR" },
+                    r.package_id,
+                    r.message
+                );
+            }
+        }
+        Err(err) => eprintln!("Restore error: {err}"),
+    }
+}
+
+fn print_bloat_list(ctrl: &Controller, filter: Option<&str>) {
+    let target = filter.and_then(|f| match f {
+        "safe" => Some(RiskLevel::Safe),
+        "optional" => Some(RiskLevel::Optional),
+        "caution" => Some(RiskLevel::Caution),
+        "critical" => Some(RiskLevel::Critical),
+        _ => None,
+    });
+
+    println!("\n=== Bloatware & Package Risk List ===");
+    let mut shown = 0;
+    for (c, p) in ctrl
+        .state
+        .classifications
+        .iter()
+        .zip(ctrl.state.packages.iter())
+    {
+        if let Some(level) = target
+            && c.risk != level
+        {
+            continue;
+        }
+        if filter.is_none() && !c.from_database {
+            continue;
+        }
+        let state = if p.is_enabled { "ON " } else { "OFF" };
+        let lock = if c.locked { " [LOCKED]" } else { "" };
+        println!(
+            "  [{state}] [{:?}] {}{} — {} ({})",
+            c.risk, c.package_id, lock, c.label, c.summary
+        );
+        shown += 1;
+    }
+    println!("Total shown: {shown}");
+}
+
+fn print_security_audit(ctrl: &Controller) {
+    let overlays: Vec<_> = ctrl
+        .state
+        .packages
+        .iter()
+        .filter(|p| !p.is_system && p.has_overlay_permission)
+        .collect();
+    println!(
+        "\n=== Security Audit: Overlay Apps (SYSTEM_ALERT_WINDOW) === ({})",
+        overlays.len()
+    );
+    if overlays.is_empty() {
+        println!("  None detected.");
+    } else {
+        for p in overlays {
+            println!("  ! {} [enabled={}]", p.id, p.is_enabled);
+        }
+    }
+
+    let locked: Vec<_> = ctrl
+        .state
+        .classifications
+        .iter()
+        .filter(|c| c.locked)
+        .collect();
+    println!(
+        "\n=== Protected / Locked Packages (Active Profile) === ({})",
+        locked.len()
+    );
+    for c in locked {
+        println!("  * {} ({})", c.package_id, c.label);
     }
 }
 
