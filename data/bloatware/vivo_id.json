@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "brand": "vivo",
+  "region_tags": ["ID", "GLOBAL"],
+  "packages": [
+    {
+      "id": "com.bbk.appstore",
+      "label": "V-Appstore (Vivo)",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi bawaan Vivo yang sering mengirim notifikasi promo.",
+        "en": "Vivo pre-installed app store known for promo notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.vivo.browser",
+      "label": "Vivo Browser",
+      "category": "browser",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan Vivo dengan banyak rekomendasi berita & iklan.",
+        "en": "Vivo default browser with news feeds and ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.vivo.gamecube",
+      "label": "Vivo Game Center",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Portal game bawaan Vivo.",
+        "en": "Pre-installed Vivo game center."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.vivo.globalsearch",
+      "label": "Vivo Global Search",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Pencarian global Vivo yang sering memuat saran aplikasi/iklan.",
+        "en": "Vivo global search often surfacing sponsored app suggestions."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.vivo.hybrid",
+      "label": "Vivo Hybrid Quick Apps",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Mesin quick-app Vivo yang kerap menampilkan konten sponsor.",
+        "en": "Vivo quick-app framework often displaying sponsored content."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    }
+  ]
+}

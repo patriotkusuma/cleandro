@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "brand": "critical_system",
+  "region_tags": ["GLOBAL"],
+  "packages": [
+    {
+      "id": "android",
+      "label": "Android System",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Inti sistem operasi Android. Terkunci demi mencegah bootloop.",
+        "en": "Core Android OS framework. Locked to prevent bootloops."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["aosp"]
+    },
+    {
+      "id": "com.android.systemui",
+      "label": "System UI",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Antarmuka inti sistem Android (status bar, lock screen, notifikasi). Terkunci.",
+        "en": "Core Android UI (status bar, lock screen, notifications). Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["aosp"]
+    },
+    {
+      "id": "com.android.settings",
+      "label": "Settings",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengaturan utama HP. Terkunci.",
+        "en": "Primary device settings app. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["aosp"]
+    },
+    {
+      "id": "com.android.phone",
+      "label": "Phone Services (OTP/Call)",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan seluler, telepon & penerimaan SMS OTP. Terkunci.",
+        "en": "Cellular telephony and SMS OTP service. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["aosp"]
+    },
+    {
+      "id": "com.android.server.telecom",
+      "label": "Telecom Server",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Manajemen panggilan telepon sistem. Terkunci.",
+        "en": "System call management service. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["aosp"]
+    },
+    {
+      "id": "com.google.android.gms",
+      "label": "Google Play Services",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Inti layanan Google, Play Integrity, notifikasi & perbankan. Terkunci.",
+        "en": "Core Google services, Play Integrity, push, and banking support. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["google"]
+    },
+    {
+      "id": "com.android.vending",
+      "label": "Google Play Store",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Toko aplikasi resmi & pembaruan keamanan aplikasi. Terkunci.",
+        "en": "Official app store and app security updates. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["google"]
+    },
+    {
+      "id": "com.google.android.webview",
+      "label": "Android System WebView",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Mesin rendering halaman web di dalam aplikasi bank & lainnya. Terkunci.",
+        "en": "Web rendering engine required by banking and many other apps. Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["google"]
+    },
+    {
+      "id": "com.sec.android.app.camera",
+      "label": "Samsung Camera",
+      "category": "system_core",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Kamera utama (diperlukan untuk foto & verifikasi wajah/absen). Terkunci.",
+        "en": "Primary camera (required for photos and face verification). Locked."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced", "aggressive"],
+      "sources": ["cleandro_xid_a16_2026"]
+    }
+  ]
+}

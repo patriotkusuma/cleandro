@@ -6,6 +6,7 @@ license.workspace = true
 description = "Curated Indonesian & global Android bloatware database loader and risk classifier"
 
 [dependencies]
+cleandro-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

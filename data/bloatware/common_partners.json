@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "brand": "common_partners",
+  "region_tags": ["GLOBAL", "ID"],
+  "packages": [
+    {
+      "id": "com.facebook.appmanager",
+      "label": "Meta App Manager",
+      "category": "partner_background",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan update latar belakang Meta/Facebook. Tidak menghapus WhatsApp/FB/IG utama.",
+        "en": "Background Meta updater. Does not remove WhatsApp, Facebook, or Instagram."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.facebook.services",
+      "label": "Meta Services",
+      "category": "partner_background",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan latar belakang Meta yang tetap berjalan meski Facebook jarang dibuka.",
+        "en": "Background Meta service running even when Facebook is unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.facebook.system",
+      "label": "Meta App Installer",
+      "category": "partner_background",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Installer sistem Meta pra-instal. Aman dinonaktifkan.",
+        "en": "Pre-installed Meta system installer. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.android.providers.partnerbookmarks",
+      "label": "Partner Bookmarks",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Bookmark sponsor bawaan di browser.",
+        "en": "Sponsored bookmarks injected into the browser."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.sec.android.app.chromecustomizations",
+      "label": "Chrome Partner Customizations",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Kustomisasi homepage/bookmark sponsor di Chrome.",
+        "en": "OEM/partner sponsored Chrome homepage and bookmark customizations."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.google.android.adservices.api",
+      "label": "Google Ad Services",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Layanan topik iklan Google di latar belakang.",
+        "en": "Google on-device ad topics API service."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.google.android.feedback",
+      "label": "Google Feedback",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pelapor crash/umpan balik Google.",
+        "en": "Google crash and feedback reporter."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.google.android.apps.searchlite",
+      "label": "Google Go",
+      "category": "duplicate",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Versi ringan/duplikat dari Google App utama.",
+        "en": "Lightweight duplicate of the main Google app."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.microsoft.skydrive",
+      "label": "Microsoft OneDrive",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Cloud Microsoft OneDrive. Aman dinonaktifkan jika tidak dipakai backup file.",
+        "en": "Microsoft OneDrive cloud. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "cn.wps.moffice_eng",
+      "label": "WPS Office",
+      "category": "ad_heavy_third_party",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pembaca dokumen gratis yang terkenal sering menampilkan iklan & promo langganan.",
+        "en": "Free office suite widely known for in-app ads and subscription prompts."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    }
+  ]
+}

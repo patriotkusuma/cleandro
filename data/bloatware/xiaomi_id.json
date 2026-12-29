@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "brand": "xiaomi",
+  "region_tags": ["ID", "GLOBAL"],
+  "packages": [
+    {
+      "id": "com.miui.msa.global",
+      "label": "MIUI System Ads (MSA)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Sumber utama iklan sistem di MIUI/HyperOS. Sangat disarankan dinonaktifkan.",
+        "en": "Primary source of system ads on MIUI/HyperOS. Strongly recommended to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.miui.analytics",
+      "label": "MIUI Analytics",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Pelacakan & analitik latar belakang Xiaomi/MIUI/HyperOS.",
+        "en": "Background analytics and tracking service on Xiaomi devices."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.miui.daemon",
+      "label": "MIUI Daemon",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Layanan pengumpulan data statistik perangkat Xiaomi.",
+        "en": "Xiaomi background statistics collection daemon."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.xiaomi.mipicks",
+      "label": "GetApps",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi alternatif Xiaomi yang sering mengirim notifikasi iklan & game.",
+        "en": "Xiaomi alternative app store known for promo notifications and ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.xiaomi.glgm",
+      "label": "Games (Xiaomi)",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Portal game bawaan Xiaomi dengan banyak iklan & notifikasi.",
+        "en": "Pre-installed Xiaomi games portal with heavy promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.mi.globalbrowser",
+      "label": "Mi Browser",
+      "category": "browser",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan Xiaomi dengan banyak berita & iklan. Aman dinonaktifkan jika pakai Chrome.",
+        "en": "Xiaomi default browser with news feeds and ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.miui.videoplayer",
+      "label": "Mi Video",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pemutar video bawaan dengan banyak konten & iklan online.",
+        "en": "Built-in video player with online feed and ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.miui.yellowpage",
+      "label": "MIUI Yellow Pages",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Direktori nomor komersial bawaan MIUI.",
+        "en": "MIUI commercial phone directory."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    }
+  ]
+}

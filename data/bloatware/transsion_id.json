@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "brand": "transsion",
+  "region_tags": ["ID", "GLOBAL"],
+  "packages": [
+    {
+      "id": "com.transsion.ahagames",
+      "label": "AHA Games",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Portal mini-game Infinix/Tecno/Itel yang terkenal penuh iklan & notifikasi.",
+        "en": "Infinix/Tecno/Itel mini-game portal known for heavy ads and notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research"]
+    },
+    {
+      "id": "com.transsion.palmstore",
+      "label": "Palm Store",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi alternatif Transsion yang sering mengirim notifikasi iklan.",
+        "en": "Transsion alternative app store with frequent ad notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research"]
+    },
+    {
+      "id": "com.transsion.market",
+      "label": "Transsion App Market",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Varian toko aplikasi sponsor bawaan Infinix/Tecno/Itel.",
+        "en": "Pre-installed Transsion sponsored app market."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research"]
+    },
+    {
+      "id": "com.transsion.phoenix",
+      "label": "Phoenix Browser",
+      "category": "browser",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan Transsion dengan iklan & notifikasi berita intensif.",
+        "en": "Pre-installed Transsion browser with heavy ads and news push."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research"]
+    },
+    {
+      "id": "com.transsion.hiparty",
+      "label": "HiParty",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi hiburan/musik bersama bawaan Transsion.",
+        "en": "Pre-installed Transsion party music app."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research"]
+    },
+    {
+      "id": "com.opera.preinstall",
+      "label": "Opera Preinstall",
+      "category": "browser",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Browser Opera pra-instal sponsor. Aman dinonaktifkan jika memakai Chrome.",
+        "en": "Sponsored pre-installed Opera browser stub."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["indonesia_market_research", "uad_ng"]
+    }
+  ]
+}

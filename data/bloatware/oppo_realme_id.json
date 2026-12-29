@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "brand": "oppo_realme",
+  "region_tags": ["ID", "GLOBAL"],
+  "packages": [
+    {
+      "id": "com.heytap.market",
+      "label": "HeyTap / OPPO App Market",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi alternatif OPPO/Realme yang sering menampilkan iklan & rekomendasi game.",
+        "en": "Alternative app market on OPPO/Realme devices with frequent ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.oppo.market",
+      "label": "OPPO App Market",
+      "category": "app_store",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Toko aplikasi bawaan OPPO versi lama.",
+        "en": "Legacy OPPO app market."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.heytap.browser",
+      "label": "HeyTap Browser",
+      "category": "browser",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Browser bawaan ColorOS/Realme UI dengan berita & iklan.",
+        "en": "Built-in ColorOS/Realme UI browser with news feed and ads."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.heytap.pictorial",
+      "label": "Lock Screen Magazine",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Wallpaper majalah layar kunci yang menampilkan artikel & promo.",
+        "en": "Lock screen magazine showing rotating articles and promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.nearme.gamecenter",
+      "label": "Game Center (OPPO/Realme)",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Portal game bawaan yang sering memunculkan iklan & notifikasi.",
+        "en": "Pre-installed game center with ads and notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.realme.hotmkt",
+      "label": "Hot Apps / Hot Games",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Folder sponsor Hot Apps & Hot Games di layar utama Realme.",
+        "en": "Sponsored Hot Apps & Hot Games folder on Realme home screen."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.finshell.fin",
+      "label": "FinShell Pay",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Layanan finansial/iklan bawaan di beberapa HP OPPO/Realme.",
+        "en": "Pre-installed financial/promotional service on select OPPO/Realme phones."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    }
+  ]
+}

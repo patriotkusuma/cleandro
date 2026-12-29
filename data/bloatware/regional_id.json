@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "brand": "regional_id",
+  "region_tags": ["ID", "XID"],
+  "packages": [
+    {
+      "id": "com.srin.indramayu",
+      "label": "Samsung Gift Indonesia (SRIN)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Aplikasi promo regional Samsung R&D Indonesia.",
+        "en": "Regional promo app from Samsung R&D Indonesia."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.srin.fakfak",
+      "label": "SRIN Preload (Fakfak)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi pra-instal regional yang diunduh otomatis oleh OMC Agent.",
+        "en": "Regional preload automatically installed by Samsung OMC Agent."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.srin.garut",
+      "label": "SRIN Preload (Garut)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi pra-instal regional yang diunduh otomatis oleh OMC Agent.",
+        "en": "Regional preload automatically installed by Samsung OMC Agent."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.rajaampat",
+      "label": "Samsung Pay / Wallet (ID)",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "keep",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Dompet digital regional Samsung. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "Regional Samsung wallet. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.taspen.tcds",
+      "label": "Andal by Taspen",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi otentikasi & absen pensiunan PNS. Wajib dipertahankan.",
+        "en": "Indonesian civil servant pension authentication app. Keep enabled."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.mantap.pac",
+      "label": "Bank Mandiri Taspen",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi perbankan Mandiri Taspen. Wajib dipertahankan.",
+        "en": "Bank Mandiri Taspen banking app. Keep enabled."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "id.co.bri.brimo",
+      "label": "BRImo",
+      "category": "banking_gov",
+      "risk": "critical",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi mobile banking BRI. Wajib dipertahankan.",
+        "en": "BRI mobile banking app. Keep enabled."
+      },
+      "blocked_in_profiles": ["elderly_banking", "balanced"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "app.bpjs.mobile",
+      "label": "Mobile JKN (BPJS Kesehatan)",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan BPJS Kesehatan. Jangan dihapus jika masih digunakan.",
+        "en": "BPJS Kesehatan public health app. Keep if still used."
+      },
+      "blocked_in_profiles": ["elderly_banking"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.bpjstku",
+      "label": "JMO (BPJS Ketenagakerjaan)",
+      "category": "banking_gov",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Layanan BPJS Ketenagakerjaan. Jangan dihapus jika masih digunakan.",
+        "en": "BPJS Ketenagakerjaan app. Keep if still used."
+      },
+      "blocked_in_profiles": ["elderly_banking"],
+      "sources": ["cleandro_xid_a16_2026"]
+    }
+  ]
+}

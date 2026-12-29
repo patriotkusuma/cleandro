@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "brand": "samsung",
+  "region_tags": ["XID", "ID", "GLOBAL"],
+  "packages": [
+    {
+      "id": "com.aura.oobe.samsung.gl",
+      "label": "AppCloud (Aura / ironSource)",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Rekomendasi & pengunduh aplikasi sponsor otomatis. Aman dinonaktifkan.",
+        "en": "Sponsored app recommender and silent installer. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.app.omcagent",
+      "label": "Samsung OMC Agent",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Pengunduh otomatis aplikasi pra-instal regional/operator. Aman dinonaktifkan.",
+        "en": "Automatic downloader for regional/carrier pre-installed apps. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.mapsagent",
+      "label": "Samsung App Recommendations",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Agen rekomendasi aplikasi regional Samsung. Aman dinonaktifkan.",
+        "en": "Regional Samsung app recommendation agent. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.rubin.app",
+      "label": "Customization Service",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Mengumpulkan pola pemakaian untuk personalisasi & saran iklan. Aman dinonaktifkan.",
+        "en": "Collects usage patterns for personalized suggestions and ads. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.dynamiclock",
+      "label": "Dynamic Lock Screen",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Wallpaper layar kunci dinamis yang sering menampilkan berita/promo.",
+        "en": "Rotating lock screen wallpapers often showing news or promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.game.gamehome",
+      "label": "Gaming Hub (Game Launcher)",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Portal game Samsung yang sering menampilkan iklan & rekomendasi game.",
+        "en": "Samsung gaming hub that frequently displays game ads and promos."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.aremoji",
+      "label": "AR Emoji",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Fitur avatar AR Emoji. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "AR Emoji avatar feature. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.aremojieditor",
+      "label": "AR Emoji Editor",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Editor AR Emoji. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "AR Emoji editor. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.stickercenter",
+      "label": "Sticker Center",
+      "category": "optional_feature",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Pusat stiker Samsung untuk kamera/keyboard.",
+        "en": "Samsung sticker store/center for camera and keyboard."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.kidsinstaller",
+      "label": "Samsung Kids Installer",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Installer promosi Samsung Kids. Aman dinonaktifkan.",
+        "en": "Samsung Kids promotional stub installer. Safe to disable."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.sec.android.app.kidshome",
+      "label": "Samsung Kids",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Mode anak Samsung Kids. Aman dinonaktifkan jika HP tidak dipakai anak.",
+        "en": "Samsung Kids mode. Safe to disable if not used by children."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.app.watchmanagerstub",
+      "label": "Galaxy Wearable Stub",
+      "category": "adware_installer",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Placeholder Galaxy Wearable jika tidak memakai jam tangan Samsung.",
+        "en": "Galaxy Wearable stub installer if you do not use a Samsung watch."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.app.watchmanager",
+      "label": "Galaxy Wearable",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Aplikasi pendamping Galaxy Watch/Buds. Nonaktifkan jika tidak punya perangkat wearable.",
+        "en": "Companion app for Galaxy Watch/Buds. Disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.voc",
+      "label": "Samsung Members",
+      "category": "promo",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Komunitas & promo Samsung. Sering mengirim notifikasi penawaran.",
+        "en": "Samsung community and promo app that frequently sends notifications."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.warrantycare",
+      "label": "Samsung Care+ / Warranty",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Informasi & promo garansi Samsung Care+.",
+        "en": "Samsung Care+ warranty info and promotions."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.knox.analytics.uploader",
+      "label": "Knox Analytics Uploader",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pengirim data analitik Knox ke server Samsung. Tidak mematikan fitur keamanan Knox.",
+        "en": "Sends Knox analytics telemetry. Does not disable Knox security itself."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.sec.android.diagmonagent",
+      "label": "Diagnostics Monitor Agent",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Agen laporan diagnosa & error Samsung di latar belakang.",
+        "en": "Background Samsung diagnostic and error reporting agent."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.dqagent",
+      "label": "Device Quality Agent",
+      "category": "telemetry",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Agen telemetri kualitas perangkat Samsung.",
+        "en": "Samsung device quality telemetry agent."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.svcagent",
+      "label": "Samsung Service Agent",
+      "category": "telemetry",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Agen layanan dukungan Samsung di latar belakang.",
+        "en": "Background Samsung support service agent."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.oneconnect",
+      "label": "SmartThings",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "low",
+      "summary": {
+        "id": "Kontrol perangkat rumah pintar Samsung. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "Samsung smart home controller. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.app.parentalcare",
+      "label": "Parental Care",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Kontrol orang tua Samsung. Aman dinonaktifkan jika tidak dipakai.",
+        "en": "Samsung parental controls. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.drivingplus",
+      "label": "Driving Plus",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Fitur mode berkendara Samsung.",
+        "en": "Samsung driving mode assistant."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.app.spage",
+      "label": "Samsung Free / Daily",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Feed berita & game di halaman paling kiri home screen Samsung.",
+        "en": "News and games feed on the leftmost Samsung home screen page."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.mygalaxy.service",
+      "label": "My Galaxy Service",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "high",
+      "summary": {
+        "id": "Layanan promo & rekomendasi My Galaxy.",
+        "en": "My Galaxy promotional recommendation service."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.sree",
+      "label": "Samsung Global Goals",
+      "category": "promo",
+      "risk": "safe",
+      "recommended_action": "disable",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Aplikasi donasi berbasis iklan Samsung Global Goals.",
+        "en": "Samsung Global Goals ad-supported app."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.bixby.agent",
+      "label": "Bixby Voice Agent",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Asisten suara Bixby Samsung. Aman dinonaktifkan jika memakai Google Assistant/Gemini.",
+        "en": "Samsung Bixby voice assistant. Safe to disable if unused."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.bixby.wakeup",
+      "label": "Bixby Voice Wakeup",
+      "category": "optional_feature",
+      "risk": "optional",
+      "recommended_action": "disable",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pendengar kata pemicu Bixby di latar belakang.",
+        "en": "Background wake-word listener for Bixby."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["uad_ng"]
+    },
+    {
+      "id": "com.hiya.star",
+      "label": "Smart Call (Hiya Spam Filter)",
+      "category": "caller_id",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Membantu mendeteksi telepon spam/penipuan. Disarankan tetap aktif untuk orang tua.",
+        "en": "Helps flag spam/scam calls. Recommended to keep enabled for elderly users."
+      },
+      "blocked_in_profiles": ["elderly_banking"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.samsung.android.app.find",
+      "label": "Samsung Find",
+      "category": "security",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Pelacak HP jika hilang/terselip. Disarankan tetap aktif.",
+        "en": "Device finder for lost phones. Recommended to keep enabled."
+      },
+      "blocked_in_profiles": ["elderly_banking"],
+      "sources": ["cleandro_xid_a16_2026"]
+    },
+    {
+      "id": "com.sec.android.app.samsungapps",
+      "label": "Galaxy Store",
+      "category": "app_store",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "medium",
+      "summary": {
+        "id": "Masih diperlukan untuk update aplikasi sistem Samsung. Cukup matikan notifikasi promonya.",
+        "en": "Needed to update Samsung system apps. Prefer muting promo notifications instead."
+      },
+      "blocked_in_profiles": ["elderly_banking"],
+      "sources": ["cleandro_xid_a16_2026", "uad_ng"]
+    },
+    {
+      "id": "com.samsung.android.game.gos",
+      "label": "Game Optimizing Service",
+      "category": "system_tuning",
+      "risk": "caution",
+      "recommended_action": "keep",
+      "ad_potential": "none",
+      "summary": {
+        "id": "Mengatur performa & suhu saat bermain game. Jangan dihapus jika sering main game berat.",
+        "en": "Manages gaming performance and thermals. Keep enabled if you play heavy games."
+      },
+      "blocked_in_profiles": [],
+      "sources": ["cleandro_xid_a16_2026"]
+    }
+  ]
+}
