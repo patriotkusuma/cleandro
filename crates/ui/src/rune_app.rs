@@ -6,7 +6,7 @@ use crate::state::{AppState, Screen};
 use crate::theme::{Radii, Spacing, ThemeMode};
 use cleandro_i18n::Language;
 use rune::tok::{motion, type_};
-use rune::{AppSpec, Cx, El, col, el, row, text};
+use rune::{AppSpec, Color, Cx, El, col, el, row, text};
 use std::path::Path;
 
 struct RuneHost {
@@ -22,18 +22,18 @@ impl RuneHost {
     }
 }
 
-fn rgb_u32(rgb: crate::theme::tokens::Rgb) -> u32 {
-    0xFF00_0000 | rgb.0
+fn to_color(rgb: crate::theme::tokens::Rgb) -> Color {
+    Color::srgb(rgb.0)
 }
 
 fn sidebar(s: &AppState) -> El {
     let p = s.theme.palette();
     let mut nav = col()
-        .size(Spacing::SIDEBAR_WIDTH, 0.0)
+        .w(Spacing::SIDEBAR_WIDTH)
         .h_full()
         .gap(Spacing::SM)
-        .pad(Spacing::LG)
-        .fill(rgb_u32(p.surface));
+        .padding(Spacing::LG)
+        .fill(to_color(p.surface));
 
     nav = nav.child(
         col()
@@ -41,12 +41,12 @@ fn sidebar(s: &AppState) -> El {
             .child(
                 text(s.t("app.name"))
                     .font(type_::TITLE)
-                    .color(rgb_u32(p.text_primary)),
+                    .color(to_color(p.text_primary)),
             )
             .child(
                 text(s.t("app.tagline"))
-                    .font(type_::CAPTION)
-                    .color(rgb_u32(p.text_secondary)),
+                    .font(type_::LABEL)
+                    .color(to_color(p.text_secondary)),
             ),
     );
 
@@ -57,21 +57,21 @@ fn sidebar(s: &AppState) -> El {
             .role("button")
             .label(s.t(screen.i18n_key()))
             .focusable(true)
-            .pad(Spacing::MD)
+            .padding(Spacing::MD)
             .radius(Radii::MD)
             .fill(if active {
-                rgb_u32(p.accent_soft)
+                to_color(p.accent_soft)
             } else {
-                rgb_u32(p.surface)
+                to_color(p.surface)
             })
             .motion(motion::SNAPPY)
             .on_press(move |host: &mut RuneHost| {
                 host.ctrl.state.screen = screen;
             })
             .child(text(s.t(screen.i18n_key())).color(if active {
-                rgb_u32(p.accent)
+                to_color(p.accent)
             } else {
-                rgb_u32(p.text_primary)
+                to_color(p.text_primary)
             }));
         nav = nav.child(btn);
     }
@@ -113,14 +113,14 @@ fn screen_body(s: &AppState) -> El {
         .w_full()
         .h_full()
         .gap(Spacing::LG)
-        .pad(Spacing::XL)
-        .fill(rgb_u32(p.bg))
+        .padding(Spacing::XL)
+        .fill(to_color(p.bg))
         .child(
             el().w_full()
-                .pad(Spacing::LG)
+                .padding(Spacing::LG)
                 .radius(Radii::LG)
-                .fill(rgb_u32(p.surface))
-                .child(text(summary).color(rgb_u32(p.text_primary))),
+                .fill(to_color(p.surface))
+                .child(text(summary).color(to_color(p.text_primary))),
         )
 }
 
@@ -133,30 +133,30 @@ fn view(host: &RuneHost, _: &mut Cx<RuneHost>) -> El {
         .role("button")
         .label("Refresh")
         .focusable(true)
-        .pad(Spacing::SM)
+        .padding(Spacing::SM)
         .radius(Radii::MD)
-        .fill(rgb_u32(p.accent_soft))
+        .fill(to_color(p.accent_soft))
         .on_press(|h: &mut RuneHost| {
             h.ctrl.refresh_devices();
             let _ = h.ctrl.scan_selected_device();
         })
-        .child(text(s.t("device.refresh")).color(rgb_u32(p.accent)));
+        .child(text(s.t("device.refresh")).color(to_color(p.accent)));
 
     let theme_btn = el()
         .key("toggle-theme")
         .role("button")
         .label("Toggle Theme")
         .focusable(true)
-        .pad(Spacing::SM)
+        .padding(Spacing::SM)
         .radius(Radii::MD)
-        .fill(rgb_u32(p.surface_elevated))
+        .fill(to_color(p.surface_elevated))
         .on_press(|h: &mut RuneHost| h.ctrl.state.theme = h.ctrl.state.theme.toggle())
         .child(
             text(match s.theme {
                 ThemeMode::Dark => s.t("theme.dark"),
                 ThemeMode::Light => s.t("theme.light"),
             })
-            .color(rgb_u32(p.text_primary)),
+            .color(to_color(p.text_primary)),
         );
 
     let lang_btn = el()
@@ -164,9 +164,9 @@ fn view(host: &RuneHost, _: &mut Cx<RuneHost>) -> El {
         .role("button")
         .label("Cycle Language")
         .focusable(true)
-        .pad(Spacing::SM)
+        .padding(Spacing::SM)
         .radius(Radii::MD)
-        .fill(rgb_u32(p.surface_elevated))
+        .fill(to_color(p.surface_elevated))
         .on_press(|h: &mut RuneHost| {
             let idx = Language::ALL
                 .iter()
@@ -174,17 +174,17 @@ fn view(host: &RuneHost, _: &mut Cx<RuneHost>) -> El {
                 .unwrap_or(0);
             h.ctrl.state.language = Language::ALL[(idx + 1) % Language::ALL.len()];
         })
-        .child(text(s.language.display_name()).color(rgb_u32(p.text_primary)));
+        .child(text(s.language.display_name()).color(to_color(p.text_primary)));
 
     let top_bar = row()
         .w_full()
         .gap(Spacing::MD)
-        .pad(Spacing::LG)
-        .fill(rgb_u32(p.surface))
+        .padding(Spacing::LG)
+        .fill(to_color(p.surface))
         .child(
             text(s.t(s.screen.i18n_key()))
                 .font(type_::TITLE)
-                .color(rgb_u32(p.text_primary)),
+                .color(to_color(p.text_primary)),
         )
         .child(refresh_btn)
         .child(theme_btn)
