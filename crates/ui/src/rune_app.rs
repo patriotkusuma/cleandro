@@ -1473,10 +1473,19 @@ fn view(host: &RuneHost, _: &mut Cx<RuneHost>) -> El {
         Screen::Settings => settings_screen(host),
     };
 
-    let mut scroll_inner = col().w_full().gap(Spacing::LG).padding(Spacing::XL);
+    let mut scroll_area = col()
+        .key(format!("scroll-{}", s.screen.i18n_key()))
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .fill(c(p.bg))
+        .scroll(ScrollSpec::default())
+        .gap(Spacing::LG)
+        .padding(Spacing::XL);
+
     if let Some((msg, is_err)) = &host.status_toast {
         let tc = if *is_err { c_red() } else { c_green() };
-        scroll_inner = scroll_inner.child(
+        scroll_area = scroll_area.child(
             el().w_full()
                 .radius(Radii::MD)
                 .fill(tc.alpha(0.14))
@@ -1484,17 +1493,12 @@ fn view(host: &RuneHost, _: &mut Cx<RuneHost>) -> El {
                 .child(text(msg).font(F_LABEL).color(tc)),
         );
     }
-    scroll_inner = scroll_inner.child(content);
-
-    let scroll_area = el()
-        .w_full()
-        .grow(1.0)
-        .fill(c(p.bg))
-        .scroll(ScrollSpec::default())
-        .child(scroll_inner);
+    scroll_area = scroll_area.child(content);
 
     let main_col = col()
         .grow(1.0)
+        .min_w(0.0)
+        .min_h(0.0)
         .h_full()
         .child(top_bar(host))
         .child(scroll_area);
