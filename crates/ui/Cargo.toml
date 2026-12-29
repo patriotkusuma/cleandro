@@ -9,8 +9,13 @@ description = "Modern GPU-accelerated desktop UI for Cleandro powered by Rune"
 name = "cleandro"
 path = "src/main.rs"
 
+[features]
+default = []
+rune-ui = ["dep:rune"]
+
 [dependencies]
 cleandro-core.workspace = true
 cleandro-rules.workspace = true
 cleandro-i18n.workspace = true
 anyhow.workspace = true
+rune = { git = "https://github.com/anomalyco/rune.git", rev = "c69112b4", optional = true }
