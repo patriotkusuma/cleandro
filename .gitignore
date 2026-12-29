@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Local backups & user data (never commit device info or package lists!)
+/backups/
+*.backup.json
+
+# Bundled Android Platform-Tools binaries (download via scripts/bundle-adb.ps1)
+/platform-tools/
+/dist/
+*.zip
+
+# IDE / OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temporary snapshots generated during dev
+/tmp/

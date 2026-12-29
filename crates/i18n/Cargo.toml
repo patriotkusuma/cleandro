@@ -1,0 +1,11 @@
+[package]
+name = "cleandro-i18n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "5-language localization engine (id, en, ms, zh, es) for Cleandro"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

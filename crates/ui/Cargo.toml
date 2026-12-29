@@ -1,0 +1,16 @@
+[package]
+name = "cleandro-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Modern GPU-accelerated desktop UI for Cleandro powered by Rune"
+
+[[bin]]
+name = "cleandro"
+path = "src/main.rs"
+
+[dependencies]
+cleandro-core.workspace = true
+cleandro-rules.workspace = true
+cleandro-i18n.workspace = true
+anyhow.workspace = true

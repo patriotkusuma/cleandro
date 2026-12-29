@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cleandro icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle app icon container -->
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#bg)"/>
+  <!-- Subtle inner border highlight -->
+  <rect x="19" y="19" width="218" height="218" rx="53" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+  <!-- Minimalist shield silhouette representing safety & protection -->
+  <path d="M128 52 L190 78 V130 C190 168 163 196 128 208 C93 196 66 168 66 130 V78 Z" fill="url(#shield)" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Clean sparkle / pulse mark inside shield (symbolizing clean & fast Android) -->
+  <path d="M128 84 L137 115 L168 124 L137 133 L128 164 L119 133 L88 124 L119 115 Z" fill="#FFFFFF"/>
+  <!-- Tiny secondary spark -->
+  <circle cx="158" cy="96" r="6" fill="#99F6E4"/>
+</svg>

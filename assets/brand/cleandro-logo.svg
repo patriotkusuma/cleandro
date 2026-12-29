@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="Cleandro">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <!-- App icon mark -->
+  <g transform="translate(16, 16) scale(0.5)">
+    <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#bg)"/>
+    <rect x="19" y="19" width="218" height="218" rx="53" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+    <path d="M128 52 L190 78 V130 C190 168 163 196 128 208 C93 196 66 168 66 130 V78 Z" fill="url(#shield)" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M128 84 L137 115 L168 124 L137 133 L128 164 L119 133 L88 124 L119 115 Z" fill="#FFFFFF"/>
+    <circle cx="158" cy="96" r="6" fill="#99F6E4"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="164" y="96" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#0F172A">Clean<tspan fill="#0D9488">dro</tspan></text>
+  <text x="166" y="128" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" letter-spacing="0.4" fill="#475569">Safe Android Bloatware Analyzer &amp; Optimizer</text>
+</svg>
