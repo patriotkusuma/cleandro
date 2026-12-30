@@ -264,6 +264,15 @@ impl RuneHost {
             Err(err) => self.status_toast = Some((err, true)),
         }
     }
+
+    fn scan_storage(&mut self) {
+        match self.ctrl.scan_storage_folders() {
+            Ok(n) => {
+                self.status_toast = Some((format!("Selesai memindai {n} folder /sdcard/."), false))
+            }
+            Err(err) => self.status_toast = Some((err, true)),
+        }
+    }
 }
 
 fn c(rgb: Rgb) -> Color {
@@ -1049,13 +1058,85 @@ fn dashboard_screen(host: &RuneHost) -> El {
             ),
     ));
 
-    page.child(storage_chart).child(
-        row()
+    // Top /sdcard/ folder scanner card.
+    let mut folder_rows = col().w_full().gap(Spacing::SM);
+    if s.storage_folders.is_empty() {
+        folder_rows = folder_rows.child(
+            text("Klik \"Pindai Folder\" untuk melihat folder video, foto, & WhatsApp terbesar.")
+                .font(F_LABEL)
+                .color(c(p.text_secondary)),
+        );
+    } else {
+        let max_bytes = s
+            .storage_folders
+            .iter()
+            .map(|f| f.size_bytes)
+            .max()
+            .unwrap_or(1)
+            .max(1) as f32;
+        for (i, folder) in s.storage_folders.iter().enumerate() {
+            let color = match i {
+                0 => c_red(),
+                1 => c_amber(),
+                2 => c_blue(),
+                _ => c_teal(),
+            };
+            folder_rows = folder_rows.child(
+                col()
+                    .w_full()
+                    .gap(4.0)
+                    .child(
+                        row()
+                            .w_full()
+                            .justify_between()
+                            .child(text(&folder.path).font(F_MONO).color(c(p.text_primary)))
+                            .child(text(fmt_gb(folder.size_bytes)).font(F_BOLD).color(color)),
+                    )
+                    .child(progress_bar(
+                        &p,
+                        folder.size_bytes as f32 / max_bytes,
+                        color,
+                        8.0,
+                    )),
+            );
+        }
+    }
+
+    let folders_card = card(
+        &p,
+        col()
             .w_full()
-            .gap(Spacing::LG)
-            .child(risk_chart)
-            .child(cpu_card),
-    )
+            .gap(Spacing::MD)
+            .child(
+                row()
+                    .w_full()
+                    .center_y()
+                    .justify_between()
+                    .child(
+                        text("Folder Terbesar (/sdcard/)")
+                            .font(F_H2)
+                            .color(c(p.text_primary)),
+                    )
+                    .child(action_btn(
+                        "scan-sdcard",
+                        "📁 Pindai Folder",
+                        c(p.accent).alpha(0.16),
+                        c(p.accent),
+                        |h: &mut RuneHost| h.scan_storage(),
+                    )),
+            )
+            .child(folder_rows),
+    );
+
+    page.child(storage_chart)
+        .child(
+            row()
+                .w_full()
+                .gap(Spacing::LG)
+                .child(risk_chart)
+                .child(cpu_card),
+        )
+        .child(folders_card)
 }
 
 fn bloatware_screen(host: &RuneHost) -> El {

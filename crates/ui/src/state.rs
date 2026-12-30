@@ -4,7 +4,7 @@
 
 use crate::theme::ThemeMode;
 use cleandro_core::models::{
-    ConnectedDevice, DeviceProfile, HealthSnapshot, PackageEntry, SecurityAudit,
+    ConnectedDevice, DeviceProfile, FolderSize, HealthSnapshot, PackageEntry, SecurityAudit,
 };
 use cleandro_i18n::{Catalog, Language};
 use cleandro_rules::{Classification, RiskLevel, RuleEngine, SafetyProfile};
@@ -68,6 +68,7 @@ pub struct AppState {
     pub packages: Vec<PackageEntry>,
     pub classifications: Vec<Classification>,
     pub security_audit: SecurityAudit,
+    pub storage_folders: Vec<FolderSize>,
     pub selected_packages: BTreeSet<String>,
     pub logs: Vec<String>,
     pub adb_source_label: String,
@@ -91,6 +92,7 @@ impl AppState {
             packages: Vec::new(),
             classifications: Vec::new(),
             security_audit: SecurityAudit::default(),
+            storage_folders: Vec::new(),
             selected_packages: BTreeSet::new(),
             logs: Vec::new(),
             adb_source_label: "not-checked".to_string(),

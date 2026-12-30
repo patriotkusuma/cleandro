@@ -169,6 +169,24 @@ impl Controller {
         Ok(format!("Perintah restart dikirim ke {serial}."))
     }
 
+    pub fn scan_storage_folders(&mut self) -> Result<usize, String> {
+        let serial = self
+            .state
+            .selected_serial
+            .clone()
+            .ok_or_else(|| self.state.t("device.none").to_string())?;
+        let client = self
+            .adb
+            .as_ref()
+            .ok_or_else(|| "ADB binary not available".to_string())?;
+        let folders = client.scan_storage_folders(&serial);
+        let count = folders.len();
+        self.state
+            .push_log(format!("Scanned {count} /sdcard/ folders on {serial}"));
+        self.state.storage_folders = folders;
+        Ok(count)
+    }
+
     pub fn create_backup(&mut self, backup_dir: &Path) -> Result<String, String> {
         let profile = self
             .state
